@@ -112,7 +112,18 @@ node bin/vibe-coding-skills.cjs --skills=autonomous-implementation-loop --global
 
 El primer comando comprueba aplicaciones y muestra el plan. El segundo instala solo para las dos integraciones seleccionadas en ese proyecto. El último abarca todos los destinos personales compatibles detectados. `--yes` acepta la operación. `--no-install` impide instalar requisitos. Si hay archivos personalizados, se omite esa copia completa salvo que indiques `--force`. Haz una copia de tus cambios antes de reemplazarlos.
 
-La [matriz de compatibilidad](docs/compatibilidad-loop.md) detalla los nueve selectores, fuentes, versiones, rutas compartidas y límites de detección de Codex, Grok Build, Antigravity, Kimi Code, VS Code con Copilot y DeepSeek Harness. El menú y `--all` de Node incluyen la skill. Los instaladores sin Node, los auxiliares de Antigravity y el paquete clásico de siete skills mantienen sus destinos originales. La comprobación específica se hace con `--dry-run`. `--check` conserva el diagnóstico clásico.
+La [matriz de compatibilidad](docs/compatibilidad-loop.md) detalla los diez selectores, fuentes, versiones, rutas compartidas y límites de detección de Codex, Grok Build, Antigravity, Kimi Code, Kimi Work, VS Code con Copilot y DeepSeek Harness. El menú y `--all` de Node incluyen la skill. Los instaladores sin Node, los auxiliares de Antigravity y el paquete clásico de siete skills mantienen sus destinos originales. La comprobación específica se hace con `--dry-run`. `--check` conserva el diagnóstico clásico.
+
+### Kimi Work en Windows
+
+Abre **Work** en la aplicación Kimi para inicializar el catálogo del usuario. Desde el repositorio ejecuta la simulación y comprueba el destino antes de instalar.
+
+```powershell
+node bin/vibe-coding-skills.cjs --skills=autonomous-implementation-loop --envs=kimi-work --global --dry-run
+node bin/vibe-coding-skills.cjs --skills=autonomous-implementation-loop --envs=kimi-work --global --yes --no-install
+```
+
+En **Work → Plugins → Skills → Added**, abre `autonomous-implementation-loop` y pulsa **Use**. Si el listado estaba abierto, vuelve a entrar en Skills. El selector `kimi-work` usa el catálogo de Work de tu perfil de Windows. Los selectores `kimi-desktop` y `kimi-cli` siguen reservados a Kimi Code.
 
 ### Pedir una fase
 

@@ -8,6 +8,7 @@ Revisión del 13 de diciembre de 2026. El adaptador copia una sola carpeta [Agen
 | [Grok Build, Agents Window](https://docs.grok.com/build/agents-window/get-started/quickstart), SpaceXAI | W, M, L | NATIVE_SUPPORTED | `grok-build` | `~/.agents/skills` · `.agents/skills` | En Agent abre `/` y selecciona la skill para el mensaje. |
 | [Antigravity App](https://antigravity.google/docs/getting-started/), Google | W, M, L | NATIVE_SUPPORTED | `antigravity-desktop` | `~/.gemini/config/skills` · `.agents/skills` | `/autonomous-implementation-loop` |
 | [Kimi Code Desktop](https://www.kimi.com/code/docs/en/kimi-code-desktop/getting-started.html), Moonshot AI | W, M, L (x86_64) | NATIVE_SUPPORTED | `kimi-desktop` | `~/.agents/skills` · `.agents/skills` | En Composer abre `/` y selecciona la variante de tu proyecto. |
+| [Kimi Work en Kimi Desktop](https://www.kimi.com/en/help/kimi-work/overview), Moonshot AI | W, M (automático solo W) | NATIVE_SUPPORTED | `kimi-work` | `%APPDATA%/kimi-desktop/daimon-share/daimon/skills` · `.agents/skills` | Work → Plugins → Skills → Added → abre la skill → Use |
 | [Visual Studio Code Desktop con GitHub Copilot](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference), Microsoft y GitHub | W, M, L | NATIVE_SUPPORTED | `vscode` | `~/.copilot/skills` · `.github/skills` | En el agente Copilot usa `/autonomous-implementation-loop`. |
 | [DeepSeek Harness para escritorio](https://www.deepseek.com/en/download/), DeepSeek AI | W, M (Apple Silicon, 13+) | NATIVE_SUPPORTED | `deepseek-desktop` | `~/.dsh/skills` · `.dsh/skills` | Pide por nombre que use la skill local del catálogo. |
 | [Codex CLI](https://github.com/openai/codex), OpenAI | W, M, L | NATIVE_SUPPORTED | `codex-cli` | `~/.agents/skills` · `.agents/skills` | `$autonomous-implementation-loop` o selector `/skills` |
@@ -35,6 +36,7 @@ Salvo Copilot y los componentes de Harness indicados, no se requiere un compleme
 | `grok-build` | Producto Grok Build y proveedor compatible, nunca solo el ID del bundle | Agents Window actual, sin mínimo publicado identificado | Omitido, solo fixture |
 | `antigravity-desktop` | Producto Antigravity de Google con ejecutable | App 2.x o posterior | Detectado 2.38.0 |
 | `kimi-desktop` | Producto Kimi Code de Moonshot con ejecutable | Desktop actual, mínimo sin confirmar | Omitido, solo fixture |
+| `kimi-work` | Registro de Kimi, editor de Moonshot, ejecutable, componente Daimon y catálogo inicializado | Kimi 3.2.33 con @kimi/daimon 1.0.22, mínimo sin confirmar | Copia global, catálogo y ficha de Skills verificados en Windows |
 | `vscode` | Producto Microsoft, manifiesto GitHub.copilot-chat y su módulo principal | Estable desde 1.109, se omite la vista previa anterior | Detectado 1.150.0 con Chat integrado |
 | `deepseek-desktop` | Producto DeepSeek Harness y marcadores de dsh-skill-filesystem y dsh-tool-skill en el paquete de escritorio | Vista previa con esos componentes, mínimo sin confirmar | Detectado 0.2.2-rc.5 |
 | `codex-cli` | `codex --version` con prefijo codex-cli | Desde [0.100.0 con lectura de .agents](https://github.com/openai/codex/blob/rust-v0.100.0/codex-rs/core/src/skills/loader.rs) | Detectado 0.177.4 |
@@ -48,6 +50,14 @@ Los cortes de versión son políticas conservadoras de este instalador. Salvo la
 - Linux contrasta [entradas de escritorio](https://specifications.freedesktop.org/desktop-entry/latest/recognized-keys.html) del sistema con ejecutable absoluto y metadatos de dpkg o RPM. WSL se considera Linux. Las instalaciones de Windows se verifican desde Windows. En Ubuntu se usaron aplicaciones simuladas.
 - En las CLI se comprueban los candidatos de PATH sin ejecutar cadenas del proyecto. Usa una terminal de confianza. No se instalan aplicaciones. Los bundles renombrados, AppImage sin registro, perfiles personalizados, formatos de ayuda distintos, variantes de empaquetado de Harness y ubicaciones no estándar pueden quedar fuera. Si DSH_HOME cambia, se omite el destino global de Harness.
 
+## Catálogo de Kimi Work
+
+La [guía de Work](https://www.kimi.com/en/help/kimi-work/overview) describe las skills locales. La ruta de Windows se comprobó en la distribución instalada. La guía `skill-creator/SKILL.md` incluida por Kimi indica usar el catálogo administrado para el usuario y `.agents/skills` para un proyecto explícito. El README de `@kimi/daimon` documenta el gestor incluido. El instalador verifica el componente del producto, la identidad del paquete y la correspondencia entre `.daimon-managed-builtin-skills.json` y los recursos de ese perfil. El índice de fábrica se conserva intacto.
+
+Si Work aún no se ha inicializado, ábrelo y repite la simulación. Un perfil alternativo indicado por `KIMI_SHARE_DIR` o `KIMI_SKILLS_ROOT`, un esquema desconocido o un nombre reservado impiden la copia. En macOS la detección automática del catálogo de Work queda sin verificar y se omite. La opción local se probó con datos simulados.
+
+En Windows el gestor incluido mostró la skill global como `managed` con `skill list` y devolvió su contenido con `skill view autonomous-implementation-loop`. En la aplicación se abrió su ficha con los cinco archivos y el botón **Use**. Esta comprobación no inició una tarea.
+
 ## Diagnóstico, retirada y límites
 
 | Estado | Decisión |
@@ -60,4 +70,4 @@ Los cortes de versión son políticas conservadoras de este instalador. Salvo la
 
 Para todos los adaptadores se valida el contenido de los cinco archivos byte a byte. Una instalación idéntica se omite. Si falla una copia, revisa los permisos, corrige la causa y repite. Evita enlaces y directorios redirigidos. `--force` reemplaza archivos del paquete, sin borrar archivos adicionales. Para desinstalar, retira solo la carpeta de esta skill de las rutas elegidas y recarga la sesión.
 
-La [matriz de CI](https://github.com/bigfito/vibe-coding-skills/actions/runs/49163021278) ejecutó 20 pruebas sin omisiones en Windows, macOS y Ubuntu con Node 24 y en Ubuntu con Node 18. Los inventarios simulados comprueban las decisiones del instalador. En Windows se verificaron las tres copias locales agrupadas en un proyecto temporal y la repetición sin nuevas escrituras. Los destinos globales solo se simularon. Ninguna prueba de archivos o fixture demuestra que una aplicación real haya cargado la skill o ejecutado una fase. Para comprobarlo, usa la invocación de la tabla en un proyecto de prueba y contrasta el informe con las pruebas y los cambios reales.
+La [matriz de CI inicial](https://github.com/bigfito/vibe-coding-skills/actions/runs/49163021278) ejecutó 20 pruebas sin omisiones en Windows, macOS y Ubuntu con Node 24 y en Ubuntu con Node 18. Los inventarios simulados comprueban las decisiones del instalador. En Windows se verificaron las tres copias locales agrupadas en un proyecto temporal y la repetición sin nuevas escrituras. La comprobación global de Kimi Work se detalla arriba. Ninguna prueba de archivos o fixture demuestra que una aplicación real haya ejecutado una fase. Para comprobarlo, usa la invocación de la tabla en un proyecto de prueba y contrasta el informe con las pruebas y los cambios reales.

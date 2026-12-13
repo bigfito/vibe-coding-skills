@@ -31,3 +31,9 @@ Los ensayos usan directorios temporales. La prueba de comportamiento independien
 **COMPLETED** según el criterio de publicación condicionada a permisos. La rama contiene el plan y la matriz (8f4afb2), el núcleo (cf47ad8), la integración y sus pruebas (0136ea1), los ajustes y la documentación (27f0606) y el disparador de CI (8ebec7d). La [ejecución de GitHub Actions](https://github.com/bigfito/vibe-coding-skills/actions/runs/49163021278) registró 20 aprobadas, cero fallos y cero omisiones en cada una de cuatro combinaciones de sistema y Node. Windows, macOS y Ubuntu usaron Node 24. Ubuntu también probó Node 18. La suite completa se ejecutó localmente en WSL2.
 
 La integración de GitHub devolvió HTTP 403 al crear el PR. GitHub CLI rechazó CreatePullRequest y la API del repositorio confirmó `has_pull_requests=false`. El trabajo se conserva en [la rama publicada](https://github.com/bigfito/vibe-coding-skills/tree/feature/autonomous-implementation-loop). La configuración del repositorio y main se mantienen sin cambios. No se publicó una versión de npm.
+
+## Ampliación de Kimi Work en Windows
+
+**COMPLETED**. Se añadió el selector `kimi-work` para la skill de ejecución de fases y se verificó el catálogo de Work en Kimi 3.2.33. El instalador copió los cinco archivos en el perfil personal y sus SHA-256 coincidieron con los originales. La segunda ejecución escribió cero archivos. El índice de recursos de fábrica quedó intacto. El gestor de Kimi enumeró la entrada como `managed` y devolvió el manifiesto completo. La ficha de Work mostró los archivos y la opción **Use**.
+
+Pasaron 23 pruebas portables en Windows y 23 en Ubuntu WSL2. También pasaron las 256 comprobaciones de integración y regresión en Ubuntu. La detección de Work omite sistemas sin un catálogo de Windows verificado.

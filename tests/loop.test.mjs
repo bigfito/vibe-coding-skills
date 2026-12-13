@@ -73,9 +73,78 @@ test("una carpeta, un producto genérico o una CLI no acreditan Desktop", t => {
   const ids = Object.keys(adapters);
   const result = plan(ids, ["global"], home, config);
   assert.equal(result.targets.size, 0);
-  assert.ok(result.results.every(r => r.status === "NOT_INSTALLED"));
+  for (const r of result.results)
+    assert.equal(r.status, r.id === "kimi-work" ? "DETECTED_UNVERIFIED" : "NOT_INSTALLED");
   config.inventory = () => { throw Object.assign(Error(), { code: "EACCES" }); };
   assert.equal(detect(["kimi-desktop"], config)[0].status, "DETECTION_FAILED");
+});
+
+function workFixture(t) {
+  const { app, config, home } = fixture(t);
+  Object.assign(app, { name: "Kimi", vendor: "北京月之暗面科技有限公司", version: "3.2.33" });
+  config.env.APPDATA = join(home, "Roaming");
+  const profile = join(config.env.APPDATA, "kimi-desktop");
+  const bundle = join(profile, "daimon-bundle/app/daimon");
+  const catalog = join(profile, "daimon-share/daimon/skills");
+  const manifest = join(catalog, ".daimon-managed-builtin-skills.json");
+  const builtins = { schemaVersion: 1, sourceRoot: join(bundle, "assets/builtin-skills"), skills: ["skill-creator"] };
+  const resources = join(home, "resources/resources");
+  put(join(resources, "daimon-package-manifest.json"), JSON.stringify({ components: { core: { archive: "daimon-core.tar.gz" } } }));
+  put(join(resources, "daimon-core.tar.gz"));
+  function initialize() {
+    put(join(bundle, "package.json"), JSON.stringify({ name: "@kimi/daimon" }));
+    put(join(catalog, "skill-creator/SKILL.md"));
+    put(manifest, JSON.stringify(builtins));
+  }
+  const probe = () => plan(["kimi-work"], ["global"], home, config);
+  return { config, app, home, catalog, manifest, builtins, initialize, probe };
+}
+
+test("Kimi Work identifica su propio catálogo sin instalar en Kimi Code", async t => {
+  const { config, home, catalog, manifest, initialize } = workFixture(t);
+  initialize();
+  const before = read(manifest);
+  const p = plan(["kimi-work", "kimi-desktop", "kimi-cli"], ["global"], home, config);
+  assert.deepEqual(p.results.map(r => r.status), ["INSTALLED_SUPPORTED", "NOT_INSTALLED", "NOT_INSTALLED"]);
+  const target = join(catalog, LOOP);
+  assert.deepEqual([...p.targets], [[target, ["kimi-work"]]]);
+  assert.equal(await deploy(target, { dryRun: true }, copy), "Simulada");
+  assert.ok(!existsSync(target));
+  assert.equal(await deploy(target, {}, copy), "Instalada y verificada");
+  assert.equal(read(join(target, "SKILL.md")), read(join(source, "SKILL.md")));
+  assert.equal(await deploy(target, {}, assert.fail), "Ya instalada y verificada");
+  assert.equal(read(manifest), before);
+  assert.ok(!existsSync(join(home, ".agents")));
+  assert.deepEqual([...plan(["kimi-work"], ["proyecto"], home, config).targets.keys()],
+    [join(home, ".agents/skills", LOOP)]);
+});
+
+test("Kimi Work omite perfiles sin iniciar, inconsistentes, alternativos o con nombres reservados", t => {
+  const { config, catalog, manifest, builtins, initialize, probe } = workFixture(t);
+  assert.equal(probe().targets.size, 0);
+  assert.ok(!existsSync(catalog));
+  initialize();
+  config.env.KIMI_SKILLS_ROOT = join(catalog, "otro");
+  assert.equal(probe().targets.size, 0);
+  delete config.env.KIMI_SKILLS_ROOT;
+  for (const change of [{ sourceRoot: catalog }, { skills: ["skill-creator", LOOP] }, { schemaVersion: 2 }]) {
+    put(manifest, JSON.stringify({ ...builtins, ...change }));
+    assert.equal(probe().targets.size, 0);
+  }
+  put(manifest, "{");
+  assert.equal(probe().results[0].status, "DETECTION_FAILED");
+});
+
+test("Kimi Work requiere la aplicación, el componente de Work y el sistema verificado", t => {
+  const { config, app, home, initialize, probe } = workFixture(t);
+  initialize();
+  for (const platform of ["linux", "darwin"])
+    assert.equal(plan(["kimi-work"], ["global"], home, { ...config, platform }).targets.size, 0);
+  app.name = "Kimi Code";
+  assert.equal(probe().results[0].status, "NOT_INSTALLED");
+  app.name = "Kimi";
+  app.path = put(join(home, "otra/Kimi.exe"));
+  assert.equal(probe().results[0].status, "DETECTED_UNVERIFIED");
 });
 
 test("proveedor de Harness, nombre de producto y editor verificables", t => {
