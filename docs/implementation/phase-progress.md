@@ -10,8 +10,8 @@ El paquete 2.3.0 usa Node ≥18 sin dependencias, preflight CommonJS, menú ESM 
 |---|---|---|---|---|
 | 1 | — | Identificar todos los puntos de copia | Lectura de README, package.json, bin, lib, scripts y pruebas | COMPLETED |
 | 2 | 1 | Verificar nueve superficies con fuentes primarias | Matriz de nueve superficies con enlaces a las fuentes primarias | COMPLETED |
-| 3 | 2 | Ciclo portable y reanudable | Redactar instrucciones y evaluar registros | IN_PROGRESS |
-| 4 | 2 | Separar identidad, versión, integración y destino | Simular instalaciones y consultar inventario local | PENDING |
+| 3 | 2 | Ciclo portable y reanudable | quick_validate válido, prueba independiente T1/T2 con 2 fallos corregidos, revisión renovada y cierre verificado | COMPLETED |
+| 4 | 2 | Separar identidad, versión, integración y destino | Inventario real, pendiente comprobar Copilot integrado y casos simulados | VERIFYING |
 | 5 | 3,4 | Integrar menú, CLI y paquete | Simular y comparar copias | PENDING |
 | 6 | 5 | Probar fallos, recuperación y regresiones | Ejecutar suites en espacios temporales | PENDING |
 | 7 | 5 | Instrucciones reproducibles | Revisar ejemplos y enlaces | PENDING |
