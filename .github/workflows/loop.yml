@@ -1,5 +1,14 @@
 name: Verificar el ciclo de implementación
 on:
+  push:
+    branches: ["feature/**"]
+    paths:
+      - ".github/workflows/loop.yml"
+      - "bin/**"
+      - "lib/**"
+      - "portable/**"
+      - "package.json"
+      - "tests/loop.test.mjs"
   pull_request:
   workflow_dispatch:
 

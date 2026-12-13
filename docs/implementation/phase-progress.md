@@ -16,7 +16,7 @@ El paquete 2.3.0 usa Node ≥18 sin dependencias, preflight CommonJS, menú ESM 
 | 6 | 5 | Probar fallos, recuperación y regresiones | Node 24 en Windows 20/20. Ubuntu WSL2 con Node 22 y PowerShell 7.7.1, npm test 20/20 y 256/256 incluidas las 252 regresiones | COMPLETED |
 | 7 | 5 | Instrucciones reproducibles | README, matriz y 14 enlaces locales verificados. Menú del tarball npm con CLI simulada y diff de los cinco archivos sin diferencias | COMPLETED |
 | 8 | 6,7 | Revisar resultado y cambios | YAML y quick_validate válidos, diff --check limpio, sin coincidencias en el barrido de secretos. Sin cambios en skills, .claude, bin o entornos.cjs | COMPLETED |
-| 9 | 8 | Registrar commits e intentar publicación | Commits 8f4afb2, cf47ad8 y 0136ea1. Pendiente publicar la rama y abrir PR | IN_PROGRESS |
+| 9 | 8 | Registrar commits e intentar publicación | Rama publicada y verificada en 27f0606. PR no disponible por configuración del repositorio. Comprobar CI en push | VERIFYING |
 
 ## Incidencias
 
