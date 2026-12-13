@@ -26,3 +26,38 @@ Revisión del 13 de diciembre de 2026. El adaptador copia una sola carpeta [Agen
 - [DeepSeek Harness](https://www.deepseek.com/harness/en/) usa un [registro, proveedor de archivos y herramienta skill](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/skills). El [proveedor](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.md) observa cambios sin reinicio, también lee `.agents/skills` y admite DSH_HOME. La [integración como proveedor de modelos](https://api-docs.deepseek.com/quick_start/agent_integrations/codex/) depende del agente anfitrión. Una extensión de IDE, una CLI, la interfaz web y envoltorios de terceros quedan fuera de la detección de escritorio.
 
 Salvo Copilot y los componentes de Harness indicados, no se requiere un complemento adicional para el formato. Los permisos para ejecutar herramientas, las cuentas, la confianza del proyecto y los agentes remotos son independientes de la copia local.
+
+## Qué comprueba el instalador
+
+| Selector | Evidencia necesaria además de la versión | Referencia de versión o política local | Validación en Windows |
+|---|---|---|---|
+| `codex-desktop` | Registro OpenAI y ejecutable de Codex, incluido el manifiesto Appx | Canal de escritorio con Skills, sin mínimo oficial identificado | Detectado 26.1209.5187.0 |
+| `grok-build` | Producto Grok Build y proveedor compatible, nunca solo el ID del bundle | Agents Window actual, sin mínimo publicado identificado | Omitido, solo fixture |
+| `antigravity-desktop` | Producto Antigravity de Google con ejecutable | App 2.x o posterior | Detectado 2.38.0 |
+| `kimi-desktop` | Producto Kimi Code de Moonshot con ejecutable | Desktop actual, mínimo sin confirmar | Omitido, solo fixture |
+| `vscode` | Producto Microsoft, manifiesto GitHub.copilot-chat y su módulo principal | Estable desde 1.109, se omite la vista previa anterior | Detectado 1.150.0 con Chat integrado |
+| `deepseek-desktop` | Producto DeepSeek Harness y marcadores de dsh-skill-filesystem y dsh-tool-skill en el paquete de escritorio | Vista previa con esos componentes, mínimo sin confirmar | Detectado 0.2.2-rc.5 |
+| `codex-cli` | `codex --version` con prefijo codex-cli | Desde [0.100.0 con lectura de .agents](https://github.com/openai/codex/blob/rust-v0.100.0/codex-rs/core/src/skills/loader.rs) | Detectado 0.177.4 |
+| `antigravity-cli` | `agy --version` y ayuda de agy con sus opciones de comandos y prompt | Serie 1.x o posterior con esa interfaz | Detectado 1.5.29 |
+| `kimi-cli` | `kimi --version` y ayuda que identifique Kimi Code CLI | [CLI de Moonshot](https://www.kimi.com/code/docs/en/kimi-code-cli/guides/getting-started.html) 2.x o posterior | Detectado 2.10.0 |
+
+Los cortes de versión son políticas conservadoras de este instalador. Salvo la disponibilidad general indicada para VS Code, no se afirma que sean las primeras versiones compatibles. Cuando falta un mínimo documentado, se comprueban producto, proveedor, versión interpretable y capacidades observables. Las pruebas de escritorio identifican una instalación, sin certificar inicio de sesión, habilitación del agente o versiones futuras.
+
+- Windows consulta el [registro de desinstalación](https://learn.microsoft.com/en-us/windows/win32/msi/uninstall-registry-key) de usuario y equipo y el [manifiesto Appx](https://learn.microsoft.com/en-us/powershell/module/appx/get-appxpackagemanifest). Las CLI requieren un ejecutable en PATH. Para lanzadores npm de Codex y Kimi se valida el paquete y se usa su entrada JS con Node.
+- macOS consulta [Info.plist y el ejecutable del bundle](https://developer.apple.com/documentation/bundleresources/information-property-list/cfbundleexecutable) en Applications del usuario o del sistema. No se ejecutaron aplicaciones reales en macOS.
+- Linux contrasta [entradas de escritorio](https://specifications.freedesktop.org/desktop-entry/latest/recognized-keys.html) del sistema con ejecutable absoluto y metadatos de dpkg o RPM. WSL se considera Linux. Las instalaciones de Windows se verifican desde Windows. En Ubuntu se usaron aplicaciones simuladas.
+- En las CLI se comprueban los candidatos de PATH sin ejecutar cadenas del proyecto. Usa una terminal de confianza. No se instalan aplicaciones. Los bundles renombrados, AppImage sin registro, perfiles personalizados, formatos de ayuda distintos, variantes de empaquetado de Harness y ubicaciones no estándar pueden quedar fuera. Si DSH_HOME cambia, se omite el destino global de Harness.
+
+## Diagnóstico, retirada y límites
+
+| Estado | Decisión |
+|---|---|
+| NOT_INSTALLED | No se encontró una instalación por los mecanismos indicados. Revisa el registro o PATH. |
+| INSTALLED_SUPPORTED | Se propone la ruta documentada. Verifica el perfil activo y la disponibilidad del agente. |
+| INSTALLED_UNSUPPORTED_VERSION | La versión queda fuera del soporte estable adoptado. |
+| DETECTED_UNVERIFIED | Identidad, versión, distribución o integración sin confirmar. No se copia. |
+| DETECTION_FAILED | Falló la lectura, el permiso o la consulta. Revisa el diagnóstico y repite la simulación. |
+
+Para todos los adaptadores se valida el contenido de los cinco archivos byte a byte. Una instalación idéntica se omite. Si falla una copia, revisa los permisos, corrige la causa y repite. Evita enlaces y directorios redirigidos. `--force` reemplaza archivos del paquete, sin borrar archivos adicionales. Para desinstalar, retira solo la carpeta de esta skill de las rutas elegidas y recarga la sesión.
+
+En Windows se verificaron las tres copias locales agrupadas en un proyecto temporal y la repetición sin nuevas escrituras. Los destinos globales solo se simularon. Ninguna prueba de archivos o fixture demuestra que una aplicación real haya cargado la skill o ejecutado una fase. Para comprobarlo, usa la invocación de la tabla en un proyecto de prueba y contrasta el informe con las pruebas y los cambios reales.

@@ -620,10 +620,10 @@ contiene "$salida" "archivo(s) instalados" "informa de cuántos archivos copió"
 [ -f "$SN_PROY/.agents/workflows/solution-architect.md" ] && pasa "sin Node: separa los flujos de Antigravity" || falla "sin Node: separa los flujos de Antigravity"
 [ -f "$SN_PROY/.claude/skills/solution-architect/assets/PLAN-template.md" ] && pasa "sin Node: copia los assets" || falla "sin Node: copia los assets"
 
-# Lo que copia sin Node tiene que ser exactamente lo mismo que copia con Node.
+# Comparar los cuatro destinos clásicos incluso si hay otros agentes instalados.
 CON_NODE="$TMP/con-node"
 mkdir -p "$CON_NODE"
-(cd "$CON_NODE" && node "$RAIZ/bin/vibe-coding-skills.cjs" --all --yes --local >/dev/null 2>&1)
+(cd "$CON_NODE" && node "$RAIZ/bin/vibe-coding-skills.cjs" --all --envs=claude,cursor,junie,antigravity --yes --local >/dev/null 2>&1)
 if diff -r "$CON_NODE" "$SN_PROY" >/dev/null 2>&1; then pasa "sin Node instala exactamente lo mismo que con Node"
 else falla "sin Node instala exactamente lo mismo que con Node" "$(diff -rq "$CON_NODE" "$SN_PROY" | head -5)"; fi
 
@@ -752,7 +752,7 @@ CASA="$(casa_limpia configdir)"
 CASA_SN="$(casa_limpia sinnode)"
 CASA_NODE="$(casa_limpia connode)"
 (cd "$G_PROY2" && HOME="$CASA_SN" VIBE_SKILLS_SRC="$RAIZ" bash "$RAIZ/install.sh" --sin-node --global < /dev/null >/dev/null 2>&1)
-(cd "$G_PROY2" && HOME="$CASA_NODE" node "$RAIZ/bin/vibe-coding-skills.cjs" --all --yes --global >/dev/null 2>&1)
+(cd "$G_PROY2" && HOME="$CASA_NODE" node "$RAIZ/bin/vibe-coding-skills.cjs" --all --envs=claude,cursor,junie,antigravity --yes --global >/dev/null 2>&1)
 if diff -r -x "AGENTS.md" "$CASA_SN" "$CASA_NODE" >/dev/null 2>&1; then pasa "sin Node instala lo mismo que con Node en global"
 else falla "sin Node instala lo mismo que con Node en global" "$(diff -rq -x AGENTS.md "$CASA_SN" "$CASA_NODE" | head -5)"; fi
 [ -f "$CASA_SN/.junie/AGENTS.md" ] && pasa "sin Node también escribe el índice" || falla "sin Node también escribe el índice"
@@ -1176,6 +1176,22 @@ else
   salta "Skills nativas de Antigravity en PowerShell (pwsh no está instalado)"
 fi
 rm -rf "$HOME/.gemini"
+
+titulo "17. El catálogo portable requiere detección con Node"
+SOLO_LOOP="$TMP/solo-loop"
+mkdir -p "$SOLO_LOOP"
+for shell in bash powershell; do
+  if [ "$shell" = bash ]; then
+    comando=(bash "$RAIZ/install.sh")
+  elif [ -n "${PWSH:-}" ]; then
+    comando=("$PWSH" -NoProfile -File "$RAIZ/install.ps1")
+  else
+    continue
+  fi
+  salida="$(cd "$SOLO_LOOP" && VIBE_SKILLS_SRC="$RAIZ" "${comando[@]}" --sin-node --local --yes --skills=autonomous-implementation-loop < /dev/null 2>&1)"
+  contiene "$salida" "Se omite autonomous-implementation-loop" "$shell informa de la omisión sin Node"
+  igual "$(ls -A "$SOLO_LOOP")" "" "$shell deja intacto el destino sin Node"
+done
 
 # ------------------------------------------------------------------- resumen
 

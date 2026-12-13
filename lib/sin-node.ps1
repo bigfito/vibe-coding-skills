@@ -304,6 +304,10 @@ function global:Invoke-ModoSinNode {
     Write-Host "  Se copiaran las skills; no hace falta Node, npm ni git."
     if ($Simular) { Write-Host "  Modo simulacion: no se escribira ningun archivo." -ForegroundColor Yellow }
 
+    if ($Skills -contains 'autonomous-implementation-loop') {
+        Write-Host "  Se omite autonomous-implementation-loop. Usa el instalador con Node para verificar los destinos."
+        if ($Skills.Count -eq 1) { return $true }
+    }
     $origen = Get-SnFuente
     if (-not $origen) { return $false }
 

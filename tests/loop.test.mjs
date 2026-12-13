@@ -44,7 +44,7 @@ test("manifiesto YAML de dos escalares simples, nombre, recursos y portabilidad"
 
 function fixture(t) {
   const home = temp(t);
-  const path = put(join(home, "editor"));
+  const path = put(join(home, "editor.exe"));
   const app = { name: "Visual Studio Code", vendor: "Microsoft Corporation", version: "1.109.0", path };
   const config = { platform: "win32", home, env: {}, inventory: () => [app] };
   const probe = () => detect(["vscode"], config)[0].status;
@@ -115,11 +115,14 @@ test("CLI ausente, ambigua, rota, versión indeterminada y segunda candidata vá
   assert.equal(probe(), "DETECTED_UNVERIFIED");
   config.execute = () => { throw Error("EACCES"); };
   assert.equal(probe(), "DETECTION_FAILED");
+  config.execute = () => "codex-cli 0.30.0";
+  assert.equal(probe(), "DETECTED_UNVERIFIED");
   config.execute = () => "codex-cli nightly";
   assert.equal(probe(), "DETECTED_UNVERIFIED");
   put(join(other, "codex"));
   config.execute = path => path.startsWith(other) ? "codex-cli 0.177.4" : "otro";
   assert.equal(probe(), "INSTALLED_SUPPORTED");
+  assert.equal(detect(["codex-cli"], { ...config, project: home, execute: assert.fail })[0].status, "NOT_INSTALLED");
 });
 
 test("las CLI con versión numérica necesitan además ayuda identificable", t => {

@@ -13,11 +13,15 @@ El paquete 2.3.0 usa Node ≥18 sin dependencias, preflight CommonJS, menú ESM 
 | 3 | 2 | Ciclo portable y reanudable | quick_validate válido, prueba independiente T1/T2 con 2 fallos corregidos, revisión renovada y cierre verificado | COMPLETED |
 | 4 | 2 | Separar identidad, versión, integración y destino | Windows reconoció siete superficies, Copilot integrado verificado por manifiesto. Las restantes se probaron con fixtures | COMPLETED |
 | 5 | 3,4 | Integrar menú, CLI y paquete | Dry-run de ambos ámbitos, 15 archivos instalados en tres rutas temporales y cinco recursos incluidos por npm | COMPLETED |
-| 6 | 5 | Probar fallos, recuperación y regresiones | 20 pruebas verdes en Windows. Ejecutar de nuevo la suite de Linux tras agregar soporte para npm en Windows | VERIFYING |
-| 7 | 5 | Instrucciones reproducibles | Revisar ejemplos y enlaces | PENDING |
-| 8 | 6,7 | Revisar resultado y cambios | Inspeccionar diff y paquete | PENDING |
-| 9 | 8 | Registrar commits e intentar publicación | Comprobar rama remota y PR | PENDING |
+| 6 | 5 | Probar fallos, recuperación y regresiones | Node 24 en Windows 20/20. Ubuntu WSL2 con Node 22 y PowerShell 7.7.1, npm test 20/20 y 256/256 incluidas las 252 regresiones | COMPLETED |
+| 7 | 5 | Instrucciones reproducibles | README, matriz y 14 enlaces locales verificados. Menú del tarball npm con CLI simulada y diff de los cinco archivos sin diferencias | COMPLETED |
+| 8 | 6,7 | Revisar resultado y cambios | YAML y quick_validate válidos, diff --check limpio, sin coincidencias en el barrido de secretos. Sin cambios en skills, .claude, bin o entornos.cjs | COMPLETED |
+| 9 | 8 | Registrar commits e intentar publicación | Commits 8f4afb2, cf47ad8 y 0136ea1. Pendiente publicar la rama y abrir PR | IN_PROGRESS |
 
 ## Incidencias
 
-La ejecución inicial de la suite en WSL encontró supuestos de UID, terminal y rutas file:// sin espacios. Repetir con git archive en un directorio temporal, setsid y espacio de nombres de usuario aislado. Usar Node y PowerShell temporales verificados por SHA-256.
+La ejecución inicial de la suite en WSL encontró supuestos de UID, terminal y rutas file:// sin espacios. Resuelto con git archive en un directorio temporal, setsid y un espacio de nombres de usuario aislado. Node y PowerShell temporales verificados por SHA-256.
+
+El primer inventario omitió Copilot integrado por el nombre de su carpeta. Se validó la identidad del manifiesto en ambas ubicaciones y se agregó una regresión. La prueba de entrada inicialmente exclusiva de POSIX se amplió a lanzadores npm en Windows. La segunda instalación local en Windows copió cero archivos.
+
+Los ensayos usan directorios temporales. La prueba de comportamiento independiente ejecutó dos tareas dependientes, corrigió una resta por una suma, reprodujo 2/2 casos correctos y obtuvo 5 en el ejemplo integrado. El evaluador exigió revalidar T1 al cambiar la revisión. La [matriz](../compatibilidad-loop.md) separa pruebas con fixtures, detección de productos y validación pendiente dentro de las aplicaciones.
