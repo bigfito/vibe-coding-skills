@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join, delimiter, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync,
-  realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+  realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { adapters, detect, LOOP } from "../lib/loop-detection.mjs";
 import { AUDIT, SYNC, deploy, plan, source, sourceOf, portables } from "../lib/loop-install.mjs";
 import { pesos, puntuar } from "../portable/revision-documental/scripts/puntuar.mjs";
@@ -102,7 +102,12 @@ test("sincronización distingue commits, índice, árbol y archivos nuevos sin e
   const snapshot = () => ["config.txt", "nuevo modulo/api.txt", ".git/index", ".git/HEAD", ".git/refs/heads/main"]
     .map(name => readFileSync(join(cwd, name)));
   const before = snapshot();
-  assert.equal(realpathSync(inspect("rev-parse --show-toplevel")), realpathSync(cwd));
+  // Windows puede expresar la misma raíz con el nombre largo o su alias 8.3.
+  function identity(path) {
+    const { dev, ino } = statSync(path, { bigint: true });
+    return [dev, ino];
+  }
+  assert.deepEqual(identity(inspect("rev-parse --show-toplevel")), identity(cwd));
   assert.match(state(), /^1 MM .*config\.txt$/m);
   for (const args of ["--cached ", ""])
     assert.equal(inspect("diff --no-ext-diff --no-textconv " + args + "--name-status --ignore-submodules=dirty"), "M\tconfig.txt");
