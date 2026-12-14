@@ -42,7 +42,7 @@ Revisa los destinos y quita `--dry-run` para instalar con confirmación. En Powe
 **Con npm 12**, coloca [`--allow-git=root`](https://docs.npmjs.com/cli/install/#allow-git) antes de `github:bigfito/vibe-coding-skills`. Autoriza la descarga directa desde Git solo para ese comando. Con npm 11 o anterior, omite esa opción en los ejemplos. Los scripts de arranque de `main` y los lanzadores que los descargan eligen la opción automáticamente, sin modificar `.npmrc`.
 
 > [!NOTE]
-> Las tres portables están disponibles desde la [versión 2.4.0](https://github.com/bigfito/vibe-coding-skills/releases/tag/v2.4.0). Para usar esa versión concreta, sustituye `github:bigfito/vibe-coding-skills` por `github:bigfito/vibe-coding-skills#v2.4.0` en los comandos de `npx`.
+> Las tres portables están disponibles desde la versión 2.4.0. La [versión 2.4.1](https://github.com/bigfito/vibe-coding-skills/releases/tag/v2.4.1) corrige el arranque con npm 12. Para usar esta versión concreta, sustituye `github:bigfito/vibe-coding-skills` por `github:bigfito/vibe-coding-skills#v2.4.1` en los comandos de `npx`.
 
 ## 2. Catálogo de skills
 
@@ -413,12 +413,12 @@ npm test                  # suite portable seguida de integración
 
 ### Preparar una versión
 
-Elige un solo incremento según el cambio. Los ejemplos parten de la versión `2.4.0`.
+Elige un solo incremento según el cambio. Los ejemplos parten de la versión `2.4.1`.
 
 ```bash
-bash scripts/version.sh parche    # 2.4.0 → 2.4.1
-bash scripts/version.sh menor     # 2.4.0 → 2.5.0
-bash scripts/version.sh mayor     # 2.4.0 → 3.0.0
+bash scripts/version.sh parche    # 2.4.1 → 2.4.2
+bash scripts/version.sh menor     # 2.4.1 → 2.5.0
+bash scripts/version.sh mayor     # 2.4.1 → 3.0.0
 ```
 
 El [script de versión](scripts/version.sh) actualiza [package.json](package.json), `install.sh` e `install.ps1` y abre una sección en [RELEASES.md](RELEASES.md). Completa las notas, ejecuta las pruebas y revisa el diff. El commit, la etiqueta anotada y el push son pasos separados. Sustituye `X.Y.Z` por la versión generada.

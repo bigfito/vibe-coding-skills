@@ -31,6 +31,7 @@ Cada versión tiene una **etiqueta anotada** en el repositorio, sobre el commit 
 | 2.2.0 | `v2.2.0` | `a8f1e38` |
 | 2.3.0 | `v2.3.0` | `6e0fe33` |
 | 2.4.0 | [`v2.4.0`](https://github.com/bigfito/vibe-coding-skills/releases/tag/v2.4.0) | [`570a7c2`](https://github.com/bigfito/vibe-coding-skills/commit/570a7c286969284b56333ac77a0a057b5ad5a1ce) |
+| 2.4.1 | [`v2.4.1`](https://github.com/bigfito/vibe-coding-skills/releases/tag/v2.4.1) | [Ver en GitHub](https://github.com/bigfito/vibe-coding-skills/commits/v2.4.1) |
 
 Para publicarlas en el remoto:
 
@@ -43,6 +44,30 @@ Cada entrega nueva añade la suya sobre su propio commit:
 ```bash
 git tag -a vX.Y.Z -m "Versión X.Y.Z" && git push --follow-tags
 ```
+
+---
+
+## 2.4.1 — 2026-12-14
+
+Esta versión corrige el error **`EALLOWGIT`** que impedía iniciar el instalador desde GitHub con npm 12. Ya puedes instalar las skills sin descargar un ZIP ni cambiar la configuración global de npm.
+
+### 🐛 Correcciones
+
+- **PowerShell y Bash.** Los scripts detectan la versión de `npx`. A partir de la 12, añaden `--allow-git=root` antes del nombre del repositorio oficial. El permiso se aplica solo a esa ejecución. Con versiones anteriores, rutas locales y repositorios de terceros se conserva el comportamiento previo.
+- **Windows.** PowerShell usa `npx.cmd` cuando está disponible para evitar fallos si la política de ejecución bloquea `npx.ps1`.
+- **macOS, Linux y WSL.** El script de Bash evita reenviar por duplicado las opciones de ámbito indicadas en la línea de comandos.
+
+### Comprobar la versión
+
+Con npm 12, ejecuta este comando para confirmar que GitHub entrega `Vibe Coding Skills v2.4.1` sin instalar skills.
+
+```bash
+npx --allow-git=root github:bigfito/vibe-coding-skills#v2.4.1 --version
+```
+
+En PowerShell puedes usar `npx.cmd`. Con npm 11 o anterior, omite `--allow-git=root`. Quita `--version` para abrir el menú de instalación.
+
+[Guía de instalación](https://github.com/bigfito/vibe-coding-skills/blob/v2.4.1/README.md#5--instalación-en-4-pasos) · [Cambios desde v2.4.0](https://github.com/bigfito/vibe-coding-skills/compare/v2.4.0...v2.4.1)
 
 ---
 
