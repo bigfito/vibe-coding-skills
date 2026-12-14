@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync,
   realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { adapters, detect, LOOP } from "../lib/loop-detection.mjs";
-import { AUDIT, deploy, plan, source, sourceOf, portables } from "../lib/loop-install.mjs";
+import { AUDIT, SYNC, deploy, plan, source, sourceOf, portables } from "../lib/loop-install.mjs";
 import { pesos, puntuar } from "../portable/revision-documental/scripts/puntuar.mjs";
 import { evaluate, parse } from "../portable/autonomous-implementation-loop/scripts/evaluate.mjs";
 
@@ -27,6 +27,114 @@ function put(path, content = "") {
   writeFileSync(path, content, { mode: 0o755 });
   return path;
 }
+
+test("context-synchronization conserva los cuatro modos y se instala sin duplicar el catálogo", async t => {
+  const home = temp(t);
+  const path = put(join(home, "Codex.exe"));
+  const opts = {
+    skills: [SYNC], platform: "win32", home, env: {},
+    inventory: () => [{ name: "Codex", vendor: "OpenAI", version: "26.1209.5187.0", path },
+      { name: "Kimi Code", vendor: "Moonshot", version: "1.7.0", path }],
+  };
+  const p = plan(["codex-desktop", "kimi-desktop", "deepseek-desktop"], ["global"], home, opts);
+  const target = join(home, ".agents/skills", SYNC);
+  assert.deepEqual([...p.targets], [[target, ["codex-desktop", "kimi-desktop"]]]);
+  assert.equal(await deploy(target, { dryRun: true }, copy), "Simulada");
+  assert.ok(!existsSync(target));
+  assert.equal(await deploy(target, {}, copy), "Instalada y verificada");
+  assert.equal(await deploy(target, {}, assert.fail), "Ya instalada y verificada");
+  const md = read(join(target, "SKILL.md"));
+  assert.match(md, /^---\r?\nname: context-synchronization\r?\ndescription: .*SYNC_CONTEXT/);
+  assert.match(read(join(target, "agents/openai.yaml")), /\$context-synchronization/);
+  for (const mode of ["", " --report", " --full", " --full --report"])
+    assert.ok(md.includes("`SYNC_CONTEXT" + mode + "`"));
+  assert.ok(md.includes("(references/git.md)"));
+  assert.equal(read(join(target, "references/git.md")), read(join(sourceOf(SYNC), "references/git.md")));
+  put(join(target, "SKILL.md"), "personalizado");
+  assert.match(await deploy(target, {}, assert.fail), /conflicto/);
+});
+
+// Solo el montaje de la prueba escribe en este repositorio temporal.
+function syncRepo(t) {
+  const root = temp(t);
+  const cwd = join(root, "proyecto con espacios");
+  mkdirSync(cwd);
+  const env = { ...process.env, HOME: root, USERPROFILE: root, GIT_CONFIG_NOSYSTEM: "1",
+    GIT_CONFIG_GLOBAL: join(root, "sin-config"), GIT_TERMINAL_PROMPT: "0" };
+  for (const key of ["GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY"])
+    delete env[key];
+  function git(args, status = 0) {
+    const result = spawnSync("git", args, { cwd, env, encoding: "utf8", timeout: 10000 });
+    assert.equal(result.status, status, args.join(" ") + " " + result.stderr);
+    return result.stdout.trimEnd();
+  }
+  git(["init", "-b", "main"]);
+  git(["config", "user.name", "Test"]);
+  git(["config", "user.email", "test@example.invalid"]);
+  const write = (name, data) => put(join(cwd, name), data);
+  const prefix = "git --no-pager --no-optional-locks --no-lazy-fetch -c core.fsmonitor=false ";
+  const guide = read(join(sourceOf(SYNC), "references/git.md")).replaceAll("\r", "");
+  function inspect(query, base, status) {
+    // Comprobar el comando publicado, sin evaluar como shell texto extraído de Markdown.
+    assert.ok(guide.split("\n").includes(prefix + query), query);
+    return git((prefix + query).slice(4).split(" ").map(arg => arg.replace("BASE", base)), status);
+  }
+  const state = () => inspect("status --porcelain=v2 --branch --untracked-files=all --ignore-submodules=dirty");
+  const ancestor = (base, expected) => inspect("merge-base --is-ancestor BASE HEAD", base, expected);
+  return { cwd, git, write, inspect, state, ancestor };
+}
+
+test("sincronización distingue commits, índice, árbol y archivos nuevos sin escribir", t => {
+  const { cwd, git, write, inspect, state, ancestor } = syncRepo(t);
+  assert.match(state(), /branch.oid \(initial\)/);
+  write("config.txt", "3000\n");
+  write("anterior.txt", "inicial\n");
+  git(["add", "."]);
+  git(["commit", "-m", "base"]);
+  const base = git(["rev-parse", "HEAD"]);
+  git(["rm", "anterior.txt"]);
+  git(["commit", "-m", "retirar componente"]);
+  const head = git(["rev-parse", "HEAD"]);
+  write("config.txt", "4000\n");
+  git(["add", "config.txt"]);
+  write("config.txt", "3000\n");
+  write("nuevo modulo/api.txt", "local\n");
+  const snapshot = () => ["config.txt", "nuevo modulo/api.txt", ".git/index", ".git/HEAD", ".git/refs/heads/main"]
+    .map(name => readFileSync(join(cwd, name)));
+  const before = snapshot();
+  assert.equal(realpathSync(inspect("rev-parse --show-toplevel")), realpathSync(cwd));
+  assert.match(state(), /^1 MM .*config\.txt$/m);
+  for (const args of ["--cached ", ""])
+    assert.equal(inspect("diff --no-ext-diff --no-textconv " + args + "--name-status --ignore-submodules=dirty"), "M\tconfig.txt");
+  assert.equal(inspect("ls-files --others --exclude-standard"), "nuevo modulo/api.txt");
+  assert.equal(inspect("log -n 10 --format=%h --no-show-signature").split("\n").length, 2);
+  ancestor(base, 0);
+  assert.equal(inspect("diff --no-ext-diff --no-textconv --name-status BASE HEAD --", base), "D\tanterior.txt");
+  assert.ok(head.startsWith(inspect("log --format=%h --no-show-signature BASE..HEAD --", base)));
+  assert.deepEqual(snapshot(), before);
+});
+
+test("sincronización detecta divergencia, HEAD separado y conflictos sin resolverlos", t => {
+  const { cwd, git, write, state, ancestor } = syncRepo(t);
+  write("contrato.txt", "base\n");
+  git(["add", "."]);
+  git(["commit", "-m", "base"]);
+  git(["switch", "-c", "otro"]);
+  write("contrato.txt", "externo\n");
+  git(["commit", "-am", "externo"]);
+  const other = git(["rev-parse", "HEAD"]);
+  git(["switch", "--detach", "main"]);
+  assert.match(state(), /branch.head \(detached\)/);
+  git(["switch", "main"]);
+  write("contrato.txt", "local\n");
+  git(["commit", "-am", "local"]);
+  ancestor(other, 1);
+  git(["merge", "--no-edit", "otro"], 1);
+  const before = readFileSync(join(cwd, ".git/index"));
+  assert.match(state(), /^u UU .*contrato\.txt$/m);
+  assert.deepEqual(readFileSync(join(cwd, ".git/index")), before);
+  assert.ok(existsSync(join(cwd, ".git/MERGE_HEAD")));
+});
 
 test("revisión documental distribuye las seis plantillas con sus recursos y metadatos", async t => {
   const root = sourceOf(AUDIT);

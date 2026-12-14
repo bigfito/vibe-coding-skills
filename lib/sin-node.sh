@@ -348,7 +348,7 @@ modo_sin_node() {
     local nombre clasicas=""
     for nombre in $SN_SKILLS; do
       case "$nombre" in
-        autonomous-implementation-loop|revision-documental)
+        autonomous-implementation-loop|revision-documental|context-synchronization)
           printf '  Se omite %s. Usa el instalador con Node para verificar los destinos.\n' "$nombre" ;;
         *) clasicas="${clasicas:+$clasicas }$nombre" ;;
       esac

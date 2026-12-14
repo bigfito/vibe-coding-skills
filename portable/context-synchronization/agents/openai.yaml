@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sincronización de contexto"
+  short_description: "Actualiza el contexto del repositorio sin modificarlo"
+  default_prompt: "Usa $context-synchronization para actualizar tu contexto con los cambios del repositorio antes de continuar."

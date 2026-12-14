@@ -10,7 +10,7 @@
 [![Windows · macOS · Linux](https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-informational)](#5--instalación-en-4-pasos)
 [![Pruebas de extremo a extremo](https://img.shields.io/badge/pruebas-de%20extremo%20a%20extremo-success)](#-para-el-dueño-del-repositorio)
 
-7 skills clásicas · 2 skills portables para implementación y auditoría
+7 skills clásicas · 3 skills portables para implementación, auditoría y sincronización de contexto
 
 </div>
 
@@ -25,6 +25,7 @@
 **2.** [Las siete skills clásicas](#2--las-siete-skills-clásicas)
   · 2.1 [Ejecutar o reanudar una fase](#21-ejecutar-o-reanudar-una-fase)
   · 2.2 [Revisión documental](#22-revisión-documental)
+  · 2.3 [Sincronización de contexto](#23-sincronización-de-contexto)
 
 **3.** [¿Qué necesita mi computador?](#3--qué-necesita-mi-computador)
   · 3.1 [Compruébalo sin instalar nada](#31--compruébalo-sin-instalar-nada)
@@ -158,7 +159,7 @@ node bin/vibe-coding-skills.cjs --skills=revision-documental --global --yes --no
 node bin/vibe-coding-skills.cjs --skills=revision-documental --envs=codex-desktop,codex-cli --local --yes
 ```
 
-| Producto | Selectores de esta skill | Catálogo personal |
+| Producto | Selectores de revisión documental y sincronización de contexto | Catálogo personal |
 |---|---|---|
 | [Codex](https://learn.chatgpt.com/docs/build-skills) | `codex-desktop`, `codex-cli` | `~/.agents/skills` |
 | [Claude Code](https://code.claude.com/docs/en/skills), sesiones locales | `claude-desktop`, `claude-cli` | `~/.claude/skills` o `skills` bajo un `CLAUDE_CONFIG_DIR` absoluto |
@@ -176,6 +177,34 @@ En Codex usa `$revision-documental`. En Claude Code, Antigravity o Copilot escri
 > Usa revision-documental para evaluar si otra persona puede instalar y operar este proyecto. Contrasta el README, los diagramas y los contratos con el código. No edites los originales. Guarda los informes en docs/revision-entrega/.
 
 Por defecto se entregan seis archivos Markdown en `docs/auditoria-documental/` con el informe, hallazgos, brechas, plan, trazabilidad y bitácora. La [evaluación](portable/revision-documental/references/evaluacion.md) distingue evidencia pendiente, defectos y bloqueos. El cálculo opcional usa Node y no emite por sí mismo un veredicto.
+
+---
+
+## 2.3 Sincronización de contexto
+
+Usa [context-synchronization](portable/context-synchronization/SKILL.md) para retomar trabajo después de cambios de otro agente o desarrollador. Actualiza lo que el asistente entiende del proyecto en la conversación actual. La inspección es de solo lectura. Conserva tus archivos y el índice de Git, sin descargar cambios remotos, instalar dependencias ni ejecutar los scripts del proyecto.
+
+Desde la raíz de este repositorio, con Node.js 18+, npm, npx y Git, usa el menú de Node o ejecuta estos comandos. Puedes limitar los destinos con los [selectores del apartado 2.2](#22-revisión-documental).
+
+```powershell
+node bin/vibe-coding-skills.cjs --skills=context-synchronization --global --dry-run
+node bin/vibe-coding-skills.cjs --skills=context-synchronization --global --yes --no-install
+```
+
+Selecciona la skill por nombre en el asistente y escribe una de estas instrucciones **en el chat**.
+
+| Instrucción | Qué revisa | Qué devuelve |
+|---|---|---|
+| `SYNC_CONTEXT` | Cambios relevantes, incluidos el índice y los archivos sin seguimiento | Confirmación breve |
+| `SYNC_CONTEXT --report` | Mismo alcance | Informe de cambios y riesgos |
+| `SYNC_CONTEXT --full` | También arquitectura, módulos, dependencias, configuración, pruebas y documentación | Confirmación breve |
+| `SYNC_CONTEXT --full --report` | Revisión amplia | Informe de cambios y riesgos |
+
+Ejemplo en Codex con referencia conocida.
+
+> $context-synchronization SYNC_CONTEXT --report. Compara con el último commit que revisamos y comprueba si sigue vigente el contrato de importación.
+
+Si la referencia previa se desconoce, el agente reconstruye el presente e indica el límite de la comparación. Si no puede inspeccionar algo esencial, informa del alcance pendiente. El informe solicitado se entrega en el chat. La skill no guarda archivos de estado.
 
 ---
 
