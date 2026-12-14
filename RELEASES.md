@@ -30,7 +30,7 @@ Cada versión tiene una **etiqueta anotada** en el repositorio, sobre el commit 
 | 2.1.1 | `v2.1.1` | `355b2af` |
 | 2.2.0 | `v2.2.0` | `a8f1e38` |
 | 2.3.0 | `v2.3.0` | `6e0fe33` |
-| 2.4.0 | `v2.4.0` | [Ver en la publicación](https://github.com/bigfito/vibe-coding-skills/releases/tag/v2.4.0) |
+| 2.4.0 | [`v2.4.0`](https://github.com/bigfito/vibe-coding-skills/releases/tag/v2.4.0) | [`570a7c2`](https://github.com/bigfito/vibe-coding-skills/commit/570a7c286969284b56333ac77a0a057b5ad5a1ce) |
 
 Para publicarlas en el remoto:
 
@@ -70,6 +70,12 @@ Con Node.js 18 o posterior, npm, npx y Git, puedes simular la instalación globa
 
 ```bash
 npx github:bigfito/vibe-coding-skills#v2.4.0 --skills=autonomous-implementation-loop,revision-documental,context-synchronization --global --dry-run
+```
+
+Si npm devuelve `EALLOWGIT`, [descarga el ZIP de v2.4.0](https://github.com/bigfito/vibe-coding-skills/archive/refs/tags/v2.4.0.zip), descomprímelo y abre una terminal en la carpeta que contiene `package.json`. Puedes ejecutar la misma simulación sin cambiar la configuración de npm.
+
+```bash
+node bin/vibe-coding-skills.cjs --skills=autonomous-implementation-loop,revision-documental,context-synchronization --global --dry-run
 ```
 
 Revisa los destinos y quita `--dry-run` para instalar. El modo `--sin-node` sigue disponible para las siete skills clásicas. La [guía de instalación](https://github.com/bigfito/vibe-coding-skills/blob/v2.4.0/README.md#4-compatibilidad-y-rutas) incluye los selectores y las rutas por aplicación.

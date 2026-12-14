@@ -39,6 +39,8 @@ npx github:bigfito/vibe-coding-skills --skills=autonomous-implementation-loop,re
 
 Revisa los destinos y quita `--dry-run` para instalar con confirmación. En PowerShell puedes usar `npx.cmd` si la política de ejecución bloquea `npx.ps1`. Si prefieres el menú o te faltan requisitos, sigue la [instalación en cuatro pasos](#5--instalación-en-4-pasos).
 
+Si npm devuelve `EALLOWGIT`, [descarga el ZIP de v2.4.0](https://github.com/bigfito/vibe-coding-skills/archive/refs/tags/v2.4.0.zip) y descomprímelo. Desde la carpeta que contiene `package.json`, sustituye `npx github:bigfito/vibe-coding-skills` por `node bin/vibe-coding-skills.cjs` y conserva las demás opciones.
+
 > [!NOTE]
 > Las tres portables están disponibles desde la [versión 2.4.0](https://github.com/bigfito/vibe-coding-skills/releases/tag/v2.4.0). Para usar esa versión concreta, sustituye `github:bigfito/vibe-coding-skills` por `github:bigfito/vibe-coding-skills#v2.4.0` en los comandos de `npx`.
 
