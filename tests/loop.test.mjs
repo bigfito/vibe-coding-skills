@@ -9,7 +9,8 @@ import { fileURLToPath } from "node:url";
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync,
   realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { adapters, detect, LOOP } from "../lib/loop-detection.mjs";
-import { deploy, plan, source } from "../lib/loop-install.mjs";
+import { AUDIT, deploy, plan, source, sourceOf, portables } from "../lib/loop-install.mjs";
+import { pesos, puntuar } from "../portable/revision-documental/scripts/puntuar.mjs";
 import { evaluate, parse } from "../portable/autonomous-implementation-loop/scripts/evaluate.mjs";
 
 const read = path => readFileSync(path, "utf8");
@@ -26,6 +27,81 @@ function put(path, content = "") {
   writeFileSync(path, content, { mode: 0o755 });
   return path;
 }
+
+test("revisión documental distribuye las seis plantillas con sus recursos y metadatos", async t => {
+  const root = sourceOf(AUDIT);
+  const target = join(temp(t), AUDIT);
+  await deploy(target, {}, copy);
+  const md = read(join(target, "SKILL.md"));
+  assert.match(md, /^---\r?\nname: revision-documental\r?\ndescription: [^\n]+\n---/);
+  assert.match(read(join(target, "agents/openai.yaml")), /\$revision-documental/);
+  const links = [...md.matchAll(/\]\(([^)]+)\)/g)].map(m => m[1]);
+  assert.equal(links.filter(f => f.startsWith("assets/")).length, 6);
+  assert.deepEqual(new Set([...links, "SKILL.md", "agents/openai.yaml"]), new Set(portables[AUDIT].files));
+  for (const f of portables[AUDIT].files) assert.equal(read(join(target, f)), read(join(root, f)));
+  const report = read(join(target, "assets/DOCUMENTATION_AUDIT_REPORT.md"));
+  assert.match(report, /Audit Execution Governance/);
+  assert.equal(report.match(/^## \d+\./gm).length, 20);
+  for (const [, link] of report.matchAll(/\]\(([^)]+)\)/g)) assert.ok(existsSync(join(target, "assets", link)));
+  put(join(target, "references/evaluacion.md"), "local");
+  assert.match(await deploy(target, {}, assert.fail), /conflicto/);
+});
+
+test("la puntuación pondera evidencia y separa las dimensiones pendientes de las inaplicables", () => {
+  const check = resultado => ({ criterio: "validación", evidencia: "prueba T1", resultado });
+  const all = Object.fromEntries(Object.keys(pesos).map(k => [k, [check("PASS")]]));
+  assert.equal(puntuar(all).global, 100);
+  assert.equal(puntuar({}).global, null);
+  assert.equal(puntuar({ ...all, codigo: [check("PENDING")] }).global, null);
+  const partial = { ...all, codigo: [check("FAIL"), { ...check("PASS"), criterio: "otro" }] };
+  assert.equal(puntuar(partial).global, 90);
+  assert.equal(puntuar(partial).banda, "Very Good");
+  const adjusted = puntuar({ ...partial, diagramas: [check("NA")] });
+  assert.equal(adjusted.pesoAplicable, 90);
+  assert.equal(adjusted.global, 8000 / 90);
+  assert.throws(() => puntuar({ codigo: [check("PASS"), check("FAIL")] }), /duplicado/);
+  assert.throws(() => puntuar({ codigo: [{ ...check("PASS"), evidencia: "" }] }), /evidencia/);
+  assert.throws(() => puntuar({ codigo: [check("SKIPPED")] }));
+});
+
+test("política de destinos por skill, configuración de Claude y rutas compartidas", t => {
+  const { home, app, config } = fixture(t);
+  const settings = { ...config, skills: [LOOP, AUDIT] };
+  const make = (name, vendor) => ({ ...app, name, vendor });
+  settings.inventory = () => [make("Claude", "Anthropic"), make("Qwen Code Desktop", "Alibaba"),
+    make("Codex", "OpenAI"), make("Kimi Code", "Moonshot")];
+  settings.env.CLAUDE_CONFIG_DIR = join(home, "perfil");
+  const p = plan(["claude-desktop", "qwen-desktop", "codex-desktop", "kimi-desktop"], ["global"], home, settings);
+  assert.deepEqual(p.targets.get(join(home, "perfil/skills", AUDIT)), ["claude-desktop"]);
+  assert.deepEqual(p.targets.get(join(home, ".qwen/skills", AUDIT)), ["qwen-desktop"]);
+  assert.deepEqual(p.targets.get(join(home, ".agents/skills", AUDIT)), ["codex-desktop", "kimi-desktop"]);
+  assert.deepEqual(p.targets.get(join(home, ".agents/skills", LOOP)), ["codex-desktop", "kimi-desktop"]);
+  assert.equal(p.targets.size, 4);
+  assert.equal(plan(["claude-desktop", "qwen-desktop"], ["global"], home, { ...settings, skills: [LOOP] }).targets.size, 0);
+  assert.equal(plan(["deepseek-desktop"], ["global"], home, { ...settings, skills: [AUDIT] }).results.length, 0);
+});
+
+test("Grok Build exige su marca si el producto registrado sigue siendo Cursor", t => {
+  const { config, app, home } = fixture(t);
+  Object.assign(app, { name: "Cursor (User)", vendor: "Anysphere" });
+  const brand = join(home, "resources/app/product.json");
+  const status = () => detect(["grok-build"], config)[0].status;
+  put(brand, JSON.stringify({ displayBrand: "cursor" }));
+  assert.equal(status(), "NOT_INSTALLED");
+  put(brand, JSON.stringify({ displayBrand: "grok-build" }));
+  assert.equal(status(), "INSTALLED_SUPPORTED");
+});
+
+test("Claude Code y Qwen Code CLI necesitan identificación independiente", t => {
+  const bin = temp(t);
+  for (const name of ["claude", "qwen"]) put(join(bin, name));
+  const opts = { env: { PATH: bin }, platform: "linux", execute: () => "1.2.3" };
+  const check = () => detect(["claude-cli", "qwen-cli"], opts).map(row => row.status);
+  assert.deepEqual(check(), ["DETECTED_UNVERIFIED", "DETECTED_UNVERIFIED"]);
+  opts.execute = (path, flags) => path.endsWith("claude") ? "2.1.346 (Claude Code)"
+    : flags.includes("--help") ? "Qwen Code - Launch an interactive CLI" : "0.29.10";
+  assert.deepEqual(check(), ["INSTALLED_SUPPORTED", "INSTALLED_SUPPORTED"]);
+});
 
 test("manifiesto YAML de dos escalares simples, nombre, recursos y portabilidad", () => {
   const md = read(join(source, "SKILL.md")).replaceAll("\r", "");
@@ -282,6 +358,11 @@ test("entrada real con CLI simulada y --dir con espacios", t => {
   assert.match(invoke(dir, args, env), /Instalada y verificada/);
   assert.ok(existsSync(join(project, ".agents/skills", LOOP, "SKILL.md")));
   assert.match(invoke(dir, args, env), /Ya instalada/);
+  const both = ["--skills=" + LOOP + "," + AUDIT, ...args.slice(1)];
+  const result = invoke(dir, both, env);
+  assert.match(result, /Ya instalada/);
+  assert.match(result, /Instalada y verificada/);
+  assert.ok(existsSync(join(project, ".agents/skills", AUDIT, "scripts/puntuar.mjs")));
   assert.deepEqual(readdirSync(dir), []);
 });
 

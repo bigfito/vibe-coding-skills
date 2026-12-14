@@ -344,11 +344,18 @@ modo_sin_node() {
   printf '  Se copiarán las skills; no hace falta Node, npm ni git.\n'
   [ "$SN_SIMULAR" = "1" ] && printf '  %sModo simulación: no se escribirá ningún archivo.%s\n' "$Y" "$N"
 
-  case " $SN_SKILLS " in
-    *" autonomous-implementation-loop "*)
-      printf '  Se omite autonomous-implementation-loop. Usa el instalador con Node para verificar los destinos.\n'
-      [ "$SN_SKILLS" = "autonomous-implementation-loop" ] && return 0 ;;
-  esac
+  if [ -n "$SN_SKILLS" ]; then
+    local nombre clasicas=""
+    for nombre in $SN_SKILLS; do
+      case "$nombre" in
+        autonomous-implementation-loop|revision-documental)
+          printf '  Se omite %s. Usa el instalador con Node para verificar los destinos.\n' "$nombre" ;;
+        *) clasicas="${clasicas:+$clasicas }$nombre" ;;
+      esac
+    done
+    [ -n "$clasicas" ] || return 0
+    SN_SKILLS="$clasicas"
+  fi
   sn_obtener_fuente || return 1
 
   # Validación previa: qué herramientas hay en este computador.

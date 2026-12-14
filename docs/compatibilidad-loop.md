@@ -33,7 +33,7 @@ Salvo Copilot y los componentes de Harness indicados, no se requiere un compleme
 | Selector | Evidencia necesaria además de la versión | Referencia de versión o política local | Validación en Windows |
 |---|---|---|---|
 | `codex-desktop` | Registro OpenAI y ejecutable de Codex, incluido el manifiesto Appx | Canal de escritorio con Skills, sin mínimo oficial identificado | Detectado 26.1209.5187.0 |
-| `grok-build` | Producto Grok Build y proveedor compatible, nunca solo el ID del bundle | Agents Window actual, sin mínimo publicado identificado | Omitido, solo fixture |
+| `grok-build` | Producto Grok Build y proveedor compatible. Si figura como Cursor, se exige además `displayBrand=grok-build` en los metadatos del producto | [Cambio de marca](https://forum.cursor.com/t/cursor-is-now-grok-build/179623/1), sin mínimo publicado identificado | Detectado 3.34.14 con marca verificada |
 | `antigravity-desktop` | Producto Antigravity de Google con ejecutable | App 2.x o posterior | Detectado 2.38.0 |
 | `kimi-desktop` | Producto Kimi Code de Moonshot con ejecutable | Desktop actual, mínimo sin confirmar | Omitido, solo fixture |
 | `kimi-work` | Registro de Kimi, editor de Moonshot, ejecutable, componente Daimon y catálogo inicializado | Kimi 3.2.33 con @kimi/daimon 1.0.22, mínimo sin confirmar | Copia global, catálogo y ficha de Skills verificados en Windows |

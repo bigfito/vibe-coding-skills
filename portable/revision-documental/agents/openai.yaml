@@ -1,0 +1,4 @@
+interface:
+  display_name: "Revisión documental"
+  short_description: "Audita documentación, código y preparación para entrega"
+  default_prompt: "Usa $revision-documental para evaluar la documentación de este proyecto y presentar la propuesta de auditoría."

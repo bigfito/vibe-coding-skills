@@ -10,7 +10,7 @@
 [![Windows · macOS · Linux](https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-informational)](#5--instalación-en-4-pasos)
 [![Pruebas de extremo a extremo](https://img.shields.io/badge/pruebas-de%20extremo%20a%20extremo-success)](#-para-el-dueño-del-repositorio)
 
-7 skills clásicas · 1 skill portable para ejecutar fases
+7 skills clásicas · 2 skills portables para implementación y auditoría
 
 </div>
 
@@ -22,8 +22,9 @@
   · 1.1 [Funcionan en cuatro herramientas](#11--funcionan-en-cuatro-herramientas)
   · 1.2 [Lo que hace el instalador por ti](#12--lo-que-hace-el-instalador-por-ti)
 
-**2.** [Las siete skills](#2--las-siete-skills)
+**2.** [Las siete skills clásicas](#2--las-siete-skills-clásicas)
   · 2.1 [Ejecutar o reanudar una fase](#21-ejecutar-o-reanudar-una-fase)
+  · 2.2 [Revisión documental](#22-revisión-documental)
 
 **3.** [¿Qué necesita mi computador?](#3--qué-necesita-mi-computador)
   · 3.1 [Compruébalo sin instalar nada](#31--compruébalo-sin-instalar-nada)
@@ -79,7 +80,7 @@ Puedes instalar las siete skills clásicas en una o en todas. La [skill de ejecu
 
 ---
 
-## 2. 📚 Las siete skills
+## 2. 📚 Las siete skills clásicas
 
 | | Skill | Para qué sirve |
 |:---:|---|---|
@@ -142,6 +143,39 @@ node portable/autonomous-implementation-loop/scripts/evaluate.mjs docs/implement
 ```
 
 **Si algo falla**, revisa primero el estado de detección en la matriz. Confirma versión, permisos y perfil. Si la skill no aparece, comprueba el ámbito y abre una sesión nueva. Los directorios compartidos pueden hacerla visible a varios agentes. Para retirarla borra exclusivamente la subcarpeta `autonomous-implementation-loop` de cada destino elegido. Conserva el registro si vas a reanudar.
+
+---
+
+## 2.2 Revisión documental
+
+[revision-documental](portable/revision-documental/SKILL.md) compara requisitos, arquitectura, diagramas, ADR, contratos, datos, código, pruebas y guías operativas. Primero presenta un inventario y una propuesta de ejecución. **Espera tu decisión antes de iniciar la auditoría completa.** Puedes responder «Hazlo tú, sin subagentes» o «Autorizo como máximo 2 subagentes para esta auditoría». Un sí sin cantidad requiere aclaración. El alcance y los entregables se mantienen si decides trabajar sin subagentes.
+
+Con Node.js 18+, npm, npx y Git, desde este repositorio puedes simular, instalar para todas las aplicaciones compatibles detectadas o elegir destinos concretos.
+
+```powershell
+node bin/vibe-coding-skills.cjs --skills=revision-documental --global --dry-run
+node bin/vibe-coding-skills.cjs --skills=revision-documental --global --yes --no-install
+node bin/vibe-coding-skills.cjs --skills=revision-documental --envs=codex-desktop,codex-cli --local --yes
+```
+
+| Producto | Selectores de esta skill | Catálogo personal |
+|---|---|---|
+| [Codex](https://learn.chatgpt.com/docs/build-skills) | `codex-desktop`, `codex-cli` | `~/.agents/skills` |
+| [Claude Code](https://code.claude.com/docs/en/skills), sesiones locales | `claude-desktop`, `claude-cli` | `~/.claude/skills` o `skills` bajo un `CLAUDE_CONFIG_DIR` absoluto |
+| [Google Antigravity](https://antigravity.google/docs/skills/) | `antigravity-desktop`, `antigravity-cli` | `~/.gemini/config/skills` |
+| [Grok Build, Agents Window](https://docs.grok.com/build/agents-window/skills) | `grok-build` | `~/.agents/skills` |
+| [Kimi Code](https://www.kimi.com/code/docs/en/kimi-code-desktop/settings-and-extensions.html) | `kimi-desktop`, `kimi-cli` | `~/.agents/skills` |
+| [Kimi Work en Windows](https://www.kimi.com/en/help/kimi-work/overview) | `kimi-work` | Catálogo de Work inicializado en el perfil, visible en Plugins → Skills → Added |
+| [Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/) | `qwen-desktop`, `qwen-cli` | `~/.qwen/skills` |
+| [Visual Studio Code con Copilot](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) | `vscode` | `~/.copilot/skills` |
+
+El menú de Node y `--all` incluyen esta skill. Los perfiles compartidos reciben una sola copia. Una CLI puede preparar el catálogo compartido aunque el cliente de escritorio esté ausente. La detección de cada cliente es independiente. En la distribución que conserva el nombre Cursor se comprueba también la marca interna de Grok Build. Los selectores clásicos y `--sin-node` conservan las siete skills originales. Si una copia tiene cambios, revísalos antes de repetir con `--force`.
+
+En Codex usa `$revision-documental`. En Claude Code, Antigravity o Copilot escribe `/revision-documental`. En Kimi Code usa `/skill:revision-documental`. En los demás clientes elige la skill en su catálogo o pídela por nombre. Abre una sesión local nueva si la lista estaba en caché.
+
+> Usa revision-documental para evaluar si otra persona puede instalar y operar este proyecto. Contrasta el README, los diagramas y los contratos con el código. No edites los originales. Guarda los informes en docs/revision-entrega/.
+
+Por defecto se entregan seis archivos Markdown en `docs/auditoria-documental/` con el informe, hallazgos, brechas, plan, trazabilidad y bitácora. La [evaluación](portable/revision-documental/references/evaluacion.md) distingue evidencia pendiente, defectos y bloqueos. El cálculo opcional usa Node y no emite por sí mismo un veredicto.
 
 ---
 

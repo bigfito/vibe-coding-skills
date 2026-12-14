@@ -1188,8 +1188,9 @@ for shell in bash powershell; do
   else
     continue
   fi
-  salida="$(cd "$SOLO_LOOP" && VIBE_SKILLS_SRC="$RAIZ" "${comando[@]}" --sin-node --local --yes --skills=autonomous-implementation-loop < /dev/null 2>&1)"
+  salida="$(cd "$SOLO_LOOP" && VIBE_SKILLS_SRC="$RAIZ" "${comando[@]}" --sin-node --local --yes --skills=autonomous-implementation-loop,revision-documental < /dev/null 2>&1)"
   contiene "$salida" "Se omite autonomous-implementation-loop" "$shell informa de la omisión sin Node"
+  contiene "$salida" "Se omite revision-documental" "$shell omite la revisión documental sin Node"
   igual "$(ls -A "$SOLO_LOOP")" "" "$shell deja intacto el destino sin Node"
 done
 
