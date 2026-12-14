@@ -8,126 +8,80 @@
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
 [![Node.js 18+](https://img.shields.io/badge/Node.js-18%2B-brightgreen?logo=node.js&logoColor=white)](https://nodejs.org/es/download)
 [![Windows · macOS · Linux](https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-informational)](#5--instalación-en-4-pasos)
-[![Pruebas de extremo a extremo](https://img.shields.io/badge/pruebas-de%20extremo%20a%20extremo-success)](#-para-el-dueño-del-repositorio)
+[![Pruebas portables](https://github.com/bigfito/vibe-coding-skills/actions/workflows/loop.yml/badge.svg)](https://github.com/bigfito/vibe-coding-skills/actions/workflows/loop.yml)
 
-7 skills clásicas · 3 skills portables para implementación, auditoría y sincronización de contexto
+**10 skills** · 7 clásicas y 3 portables · Instalación global o por proyecto
 
 </div>
 
----
-
 ## 📖 Índice
 
-**1.** [¿Qué es esto y para qué sirve?](#1--qué-es-esto-y-para-qué-sirve)
-  · 1.1 [Funcionan en cuatro herramientas](#11--funcionan-en-cuatro-herramientas)
-  · 1.2 [Lo que hace el instalador por ti](#12--lo-que-hace-el-instalador-por-ti)
+[1. Primeros pasos](#1-primeros-pasos) · [2. Catálogo](#2-catálogo-de-skills) · [3. Requisitos](#3-requisitos-y-diagnóstico) · [4. Compatibilidad y rutas](#4-compatibilidad-y-rutas) · [5. Instalación en 4 pasos](#5--instalación-en-4-pasos) · [6. Solución de problemas](#6-solución-de-problemas) · [7. Mantenimiento](#7-mantenimiento) · [8. Opciones avanzadas](#8-opciones-avanzadas) · [Pruebas y versiones](#pruebas-y-versiones)
 
-**2.** [Las siete skills clásicas](#2--las-siete-skills-clásicas)
-  · 2.1 [Ejecutar o reanudar una fase](#21-ejecutar-o-reanudar-una-fase)
-  · 2.2 [Revisión documental](#22-revisión-documental)
-  · 2.3 [Sincronización de contexto](#23-sincronización-de-contexto)
+## 1. Primeros pasos
 
-**3.** [¿Qué necesita mi computador?](#3--qué-necesita-mi-computador)
-  · 3.1 [Compruébalo sin instalar nada](#31--compruébalo-sin-instalar-nada)
-  · 3.2 [Qué hace el instalador en cada caso](#32--qué-hace-el-instalador-en-cada-caso)
-  · 3.3 [Modo sin Node](#33--modo-sin-node)
+Una **skill** reúne instrucciones y, cuando hacen falta, plantillas o scripts que tu asistente puede usar para una tarea. Elige la que encaje con tu objetivo y comprueba qué [destinos admite](#4-compatibilidad-y-rutas).
 
-**4.** [¿Global o por proyecto?](#4--global-o-por-proyecto)
+| Quiero… | Skill o catálogo | Qué obtengo |
+|---|---|---|
+| Retomar un proyecto después de cambios de otra persona o agente | [`context-synchronization`](#23-sincronización-de-contexto) | Una lectura actualizada del repositorio, sin modificarlo |
+| Ejecutar una fase de un plan y corregir fallos hasta verificarla | [`autonomous-implementation-loop`](#21-ejecutar-o-reanudar-una-fase) | Progreso reanudable y evidencia por criterio |
+| Comprobar si la documentación refleja el sistema real | [`revision-documental`](#22-revisión-documental) | Una propuesta de auditoría y, tras tu decisión, seis informes |
+| Diseñar, planificar, desarrollar en Java o Python o trabajar en la nube | [Siete skills clásicas](#2-catálogo-de-skills) | Guías especializadas para cuatro herramientas |
 
-**5.** [Instalación en 4 pasos](#5--instalación-en-4-pasos)
-  · 5.1 [Abre la terminal](#51--abre-la-terminal)
-  · 5.2 [Ejecuta el instalador](#52--ejecuta-el-instalador)
-  · 5.3 [Responde tres preguntas](#53--responde-tres-preguntas)
-  · 5.4 [Comprueba que funcionó](#54--comprueba-que-funcionó)
+### Probar antes de instalar
 
-**6.** [Si algo sale mal](#6--si-algo-sale-mal)
+Si tienes **Node.js 18+, npm, npx y Git**, ejecuta este comando desde cualquier carpeta para ver qué aplicaciones compatibles detecta el instalador y dónde copiaría las tres skills portables.
 
-**7.** [Mantenimiento](#7--mantenimiento)
+```bash
+npx github:bigfito/vibe-coding-skills --skills=autonomous-implementation-loop,revision-documental,context-synchronization --global --dry-run
+```
 
-**8.** [Opciones avanzadas](#8--opciones-avanzadas)
+Revisa los destinos y quita `--dry-run` para instalar con confirmación. En PowerShell puedes usar `npx.cmd` si la política de ejecución bloquea `npx.ps1`. Si prefieres el menú o te faltan requisitos, sigue la [instalación en cuatro pasos](#5--instalación-en-4-pasos).
 
----
+> [!NOTE]
+> Las tres portables se incorporaron a `main` después de la etiqueta `v2.3.0`. Para usarlas, elige la rama `main` actual. El número que devuelve `--version` identifica la versión declarada del instalador y puede coincidir con una etiqueta anterior.
 
-## 1. 💡 ¿Qué es esto y para qué sirve?
+## 2. Catálogo de skills
 
-Una **skill** es un documento de instrucciones que tu asistente de IA lee antes de responderte.
+Las siete skills de [`skills/`](skills/) se distribuyen para Claude Code, Cursor, Junie y Antigravity. Cada una incluye su guía de instalación. Las tres de [`portable/`](portable/) usan el formato de carpeta con `SKILL.md` y se instalan con el menú de Node o por nombre.
 
-| Sin skills 😐 | Con skills 🎯 |
-|---|---|
-| Responde con criterio genérico | Responde como un especialista |
-| Se lanza a escribir código | Un arquitecto te pregunta qué necesitas **antes** de diseñar |
-| Improvisa el plan | Un gerente de proyecto arma un plan realista |
-| Te deja un puerto abierto | Un experto en nube se niega a dejarlo |
-
-> [!TIP]
-> No tienes que escribir nada especial ni recordar ningún comando. Una vez instaladas, **el asistente las usa solo** cuando la conversación lo amerita.
-
-### 1.1 🛠️ Funcionan en cuatro herramientas
-
-| | Herramienta |
-|---|---|
-| 🤖 | **Claude Code** |
-| ✨ | **Cursor** |
-| 🧠 | **IntelliJ IDEA Ultimate (Junie)** |
-| 🚀 | **Google Antigravity** |
-
-Puedes instalar las siete skills clásicas en una o en todas. La [skill de ejecución por fases](#21-ejecutar-o-reanudar-una-fase) tiene su propia matriz de compatibilidad.
-
-### 1.2 ✅ Lo que hace el instalador por ti
-
-- 🔍 **Detecta tu sistema operativo** y qué asistentes tienes instalados.
-- 📦 **Comprueba los programas necesarios** y, si falta alguno, **te pide permiso** y lo instala.
-- 🌍 **Las deja disponibles en todos tus proyectos** (o solo en uno, si lo prefieres).
-
----
-
-## 2. 📚 Las siete skills clásicas
+### Skills clásicas
 
 | | Skill | Para qué sirve |
 |:---:|---|---|
-| 🏗️ | `solution-architect` | Te entrevista para entender qué necesitas y produce arquitectura, modelo de datos, pantallas y un plan por fases |
-| 📋 | `project-manager` | Plan de proyecto, cronograma, dependencias, riesgos, métricas y reportes de estado |
-| 🧪 | `prototype-kickoff` | Coordina un equipo de agentes para construir un prototipo completo que funcione |
-| ☕ | `java-developer` | Escribe Java 25 y Spring Boot legible y mantenible, con sus pruebas en JUnit 6, Mockito y AssertJ |
-| 🐍 | `python-developer` | Escribe Python 3.14, FastAPI y Django con buenas prácticas |
-| ☁️ | `gcp-expert` | Arquitectura, datos, redes y seguridad en Google Cloud |
-| 🟧 | `aws-expert` | Arquitectura, serverless, datos y DevOps en Amazon Web Services |
+| 🏗️ | [`solution-architect`](skills/solution-architect/SKILL.md) | Entrevista, requisitos, arquitectura, modelo de datos, pantallas y plan por fases |
+| 📋 | [`project-manager`](skills/project-manager/SKILL.md) | Cronograma, dependencias, riesgos, métricas y reportes de estado |
+| 🧪 | [`prototype-kickoff`](skills/prototype-kickoff/SKILL.md) | Coordinación de agentes para construir un prototipo funcional |
+| ☕ | [`java-developer`](skills/java-developer/SKILL.md) | Java 25, Spring Boot y pruebas con JUnit, Mockito y AssertJ |
+| 🐍 | [`python-developer`](skills/python-developer/SKILL.md) | Python, FastAPI y Django |
+| ☁️ | [`gcp-expert`](skills/gcp-expert/SKILL.md) | Arquitectura, datos, redes y seguridad en Google Cloud |
+| 🟧 | [`aws-expert`](skills/aws-expert/SKILL.md) | Arquitectura, serverless, datos y DevOps en Amazon Web Services |
 
-> [!TIP]
-> Instala solo las que te sirvan. Si no trabajas con Java, no instales `java-developer`.
+### Cómo leer los ejemplos de las portables
 
----
+Los comandos que empiezan por `node bin/` se ejecutan desde la raíz de una copia local de este repositorio. Para usarlos desde otra carpeta, sustituye `node bin/vibe-coding-skills.cjs` por `npx github:bigfito/vibe-coding-skills`. Elige el comando que corresponda al ámbito deseado.
 
-## 2.1 Ejecutar o reanudar una fase
+```bash
+git clone https://github.com/bigfito/vibe-coding-skills.git
+cd vibe-coding-skills
+node bin/vibe-coding-skills.cjs --help
+```
+
+### 2.1 Ejecutar o reanudar una fase
 
 Usa [autonomous-implementation-loop](portable/autonomous-implementation-loop/SKILL.md) cuando ya tengas un plan, por ejemplo para terminar una migración, corregir fallos de integración o retomar una fase interrumpida. El agente inspecciona el repositorio, contrasta lo ya implementado, ordena dependencias y elige una tarea viable. Implementa, prueba cada criterio, corrige y vuelve a probar. Continúa con trabajo independiente si encuentra un bloqueo.
 
-### Instalación de esta skill
-
-Desde la raíz de este repositorio, con Node.js 18+, npm, npx y git, puedes elegirla en el menú habitual o ejecutar estos comandos. Sustituye la ruta del proyecto por una carpeta existente.
+Para ver ambos ámbitos, simula la instalación. Para limitarla a un proyecto, cambia la ruta del segundo ejemplo por una carpeta existente.
 
 ```bash
 node bin/vibe-coding-skills.cjs --skills=autonomous-implementation-loop --global --local --dry-run
 node bin/vibe-coding-skills.cjs --skills=autonomous-implementation-loop --envs=codex-cli,vscode --local --dir="/ruta/al/proyecto" --no-install --yes
-node bin/vibe-coding-skills.cjs --skills=autonomous-implementation-loop --global --yes
 ```
 
-El primer comando comprueba aplicaciones y muestra el plan. El segundo instala solo para las dos integraciones seleccionadas en ese proyecto. El último abarca todos los destinos personales compatibles detectados. `--yes` acepta la operación. `--no-install` impide instalar requisitos. Si hay archivos personalizados, se omite esa copia completa salvo que indiques `--force`. Haz una copia de tus cambios antes de reemplazarlos.
+La [matriz de ejecución por fases](docs/compatibilidad-loop.md) detalla los diez selectores, las versiones comprobadas y los límites de detección.
 
-La [matriz de compatibilidad](docs/compatibilidad-loop.md) detalla los diez selectores, fuentes, versiones, rutas compartidas y límites de detección de Codex, Grok Build, Antigravity, Kimi Code, Kimi Work, VS Code con Copilot y DeepSeek Harness. El menú y `--all` de Node incluyen la skill. Los instaladores sin Node, los auxiliares de Antigravity y el paquete clásico de siete skills mantienen sus destinos originales. La comprobación específica se hace con `--dry-run`. `--check` conserva el diagnóstico clásico.
-
-### Kimi Work en Windows
-
-Abre **Work** en la aplicación Kimi para inicializar el catálogo del usuario. Desde el repositorio ejecuta la simulación y comprueba el destino antes de instalar.
-
-```powershell
-node bin/vibe-coding-skills.cjs --skills=autonomous-implementation-loop --envs=kimi-work --global --dry-run
-node bin/vibe-coding-skills.cjs --skills=autonomous-implementation-loop --envs=kimi-work --global --yes --no-install
-```
-
-En **Work → Plugins → Skills → Added**, abre `autonomous-implementation-loop` y pulsa **Use**. Si el listado estaba abierto, vuelve a entrar en Skills. El selector `kimi-work` usa el catálogo de Work de tu perfil de Windows. Los selectores `kimi-desktop` y `kimi-cli` siguen reservados a Kimi Code.
-
-### Pedir una fase
+#### Pedir una fase
 
 Abre el proyecto de destino. En Codex CLI escribe `$autonomous-implementation-loop`. En Antigravity o Copilot de VS Code empieza con `/autonomous-implementation-loop`. En Kimi Code CLI usa `/skill:autonomous-implementation-loop`. En Grok Build y Kimi Code Desktop elige la skill en el menú `/`. En ChatGPT de escritorio usa el selector `@`. En DeepSeek Harness pídela por nombre. Añade una petición como esta.
 
@@ -137,58 +91,40 @@ Para reanudar, indica el mismo plan, fase y archivo, y pide que se revalide lo r
 
 La fase solo llega a **COMPLETED** con tareas y criterios verificados, pruebas pertinentes en verde, integraciones operativas, documentación coherente, evidencia vigente y sin regresiones conocidas ni defectos bloqueantes. Un corte parcial acordado se registra como **PARTIALLY_COMPLETED**, un impedimento sin trabajo viable como **BLOCKED** y una cancelación o límite de sesión como **INTERRUPTED**. El registro permite retomar el trabajo. Programar otra sesión requiere un mecanismo externo.
 
-El evaluador opcional lee el bloque JSON de la plantilla y propone la próxima acción. Proporciona una revisión que también refleje cambios locales, sin contar el propio registro. El agente debe comprobar la evidencia directamente.
+El [evaluador opcional](portable/autonomous-implementation-loop/scripts/evaluate.mjs) lee el registro y propone el siguiente paso. Puedes probarlo con la plantilla incluida. Para un proyecto real, sustituye ambos argumentos por el registro y la revisión vigente, incluidos los cambios locales relevantes. El agente debe comprobar la evidencia antes de cerrar la fase.
 
 ```bash
-node portable/autonomous-implementation-loop/scripts/evaluate.mjs docs/implementation/fase-3.md revision-actual
+node portable/autonomous-implementation-loop/scripts/evaluate.mjs portable/autonomous-implementation-loop/assets/phase-progress.md r1
 ```
 
-**Si algo falla**, revisa primero el estado de detección en la matriz. Confirma versión, permisos y perfil. Si la skill no aparece, comprueba el ámbito y abre una sesión nueva. Los directorios compartidos pueden hacerla visible a varios agentes. Para retirarla borra exclusivamente la subcarpeta `autonomous-implementation-loop` de cada destino elegido. Conserva el registro si vas a reanudar.
-
----
-
-## 2.2 Revisión documental
+### 2.2 Revisión documental
 
 [revision-documental](portable/revision-documental/SKILL.md) compara requisitos, arquitectura, diagramas, ADR, contratos, datos, código, pruebas y guías operativas. Primero presenta un inventario y una propuesta de ejecución. **Espera tu decisión antes de iniciar la auditoría completa.** Puedes responder «Hazlo tú, sin subagentes» o «Autorizo como máximo 2 subagentes para esta auditoría». Un sí sin cantidad requiere aclaración. El alcance y los entregables se mantienen si decides trabajar sin subagentes.
 
-Con Node.js 18+, npm, npx y Git, desde este repositorio puedes simular, instalar para todas las aplicaciones compatibles detectadas o elegir destinos concretos.
+Para ver los destinos compatibles o elegir un proyecto con Codex, usa una de estas opciones.
 
-```powershell
+```bash
 node bin/vibe-coding-skills.cjs --skills=revision-documental --global --dry-run
-node bin/vibe-coding-skills.cjs --skills=revision-documental --global --yes --no-install
-node bin/vibe-coding-skills.cjs --skills=revision-documental --envs=codex-desktop,codex-cli --local --yes
+node bin/vibe-coding-skills.cjs --skills=revision-documental --envs=codex-desktop,codex-cli --local --yes --no-install
 ```
 
-| Producto | Selectores de revisión documental y sincronización de contexto | Catálogo personal |
-|---|---|---|
-| [Codex](https://learn.chatgpt.com/docs/build-skills) | `codex-desktop`, `codex-cli` | `~/.agents/skills` |
-| [Claude Code](https://code.claude.com/docs/en/skills), sesiones locales | `claude-desktop`, `claude-cli` | `~/.claude/skills` o `skills` bajo un `CLAUDE_CONFIG_DIR` absoluto |
-| [Google Antigravity](https://antigravity.google/docs/skills/) | `antigravity-desktop`, `antigravity-cli` | `~/.gemini/config/skills` |
-| [Grok Build, Agents Window](https://docs.grok.com/build/agents-window/skills) | `grok-build` | `~/.agents/skills` |
-| [Kimi Code](https://www.kimi.com/code/docs/en/kimi-code-desktop/settings-and-extensions.html) | `kimi-desktop`, `kimi-cli` | `~/.agents/skills` |
-| [Kimi Work en Windows](https://www.kimi.com/en/help/kimi-work/overview) | `kimi-work` | Catálogo de Work inicializado en el perfil, visible en Plugins → Skills → Added |
-| [Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/) | `qwen-desktop`, `qwen-cli` | `~/.qwen/skills` |
-| [Visual Studio Code con Copilot](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) | `vscode` | `~/.copilot/skills` |
-
-El menú de Node y `--all` incluyen esta skill. Los perfiles compartidos reciben una sola copia. Una CLI puede preparar el catálogo compartido aunque el cliente de escritorio esté ausente. La detección de cada cliente es independiente. En la distribución que conserva el nombre Cursor se comprueba también la marca interna de Grok Build. Los selectores clásicos y `--sin-node` conservan las siete skills originales. Si una copia tiene cambios, revísalos antes de repetir con `--force`.
+El segundo comando usa la carpeta actual como proyecto. Añade `--dir="ruta del proyecto"` si trabajas en otro repositorio.
 
 En Codex usa `$revision-documental`. En Claude Code, Antigravity o Copilot escribe `/revision-documental`. En Kimi Code usa `/skill:revision-documental`. En los demás clientes elige la skill en su catálogo o pídela por nombre. Abre una sesión local nueva si la lista estaba en caché.
 
 > Usa revision-documental para evaluar si otra persona puede instalar y operar este proyecto. Contrasta el README, los diagramas y los contratos con el código. No edites los originales. Guarda los informes en docs/revision-entrega/.
 
-Por defecto se entregan seis archivos Markdown en `docs/auditoria-documental/` con el informe, hallazgos, brechas, plan, trazabilidad y bitácora. La [evaluación](portable/revision-documental/references/evaluacion.md) distingue evidencia pendiente, defectos y bloqueos. El cálculo opcional usa Node y no emite por sí mismo un veredicto.
+Por defecto se entregan seis archivos Markdown en `docs/auditoria-documental/` con el informe, hallazgos, brechas, plan, trazabilidad y bitácora. La [evaluación](portable/revision-documental/references/evaluacion.md) distingue evidencia pendiente, defectos y bloqueos. El [evaluador de puntuación](portable/revision-documental/scripts/puntuar.mjs) calcula ocho dimensiones y deja la nota global sin determinar si falta evidencia. El agente emite el veredicto de entrega.
 
----
-
-## 2.3 Sincronización de contexto
+### 2.3 Sincronización de contexto
 
 Usa [context-synchronization](portable/context-synchronization/SKILL.md) para retomar trabajo después de cambios de otro agente o desarrollador. Actualiza lo que el asistente entiende del proyecto en la conversación actual. La inspección es de solo lectura. Conserva tus archivos y el índice de Git, sin descargar cambios remotos, instalar dependencias ni ejecutar los scripts del proyecto.
 
-Desde la raíz de este repositorio, con Node.js 18+, npm, npx y Git, usa el menú de Node o ejecuta estos comandos. Puedes limitar los destinos con los [selectores del apartado 2.2](#22-revisión-documental).
+Para instalarla solo en Copilot de VS Code, revisa la simulación y después ejecuta la segunda línea. Para elegir otros destinos usa la [tabla de selectores](#destinos-portables).
 
-```powershell
-node bin/vibe-coding-skills.cjs --skills=context-synchronization --global --dry-run
-node bin/vibe-coding-skills.cjs --skills=context-synchronization --global --yes --no-install
+```bash
+node bin/vibe-coding-skills.cjs --skills=context-synchronization --envs=vscode --global --dry-run
+node bin/vibe-coding-skills.cjs --skills=context-synchronization --envs=vscode --global --yes --no-install
 ```
 
 Selecciona la skill por nombre en el asistente y escribe una de estas instrucciones **en el chat**.
@@ -208,18 +144,24 @@ Si la referencia previa se desconoce, el agente reconstruye el presente e indica
 
 ---
 
-## 3. 🧰 ¿Qué necesita mi computador?
+## 3. Requisitos y diagnóstico
 
-Los apartados siguientes describen el catálogo clásico. Para ejecutar fases usa el [apartado 2.1](#21-ejecutar-o-reanudar-una-fase).
+El instalador de Node comprueba **Node.js 18 o posterior, npm, npx y Git**. Los scripts [install.ps1](install.ps1) e [install.sh](install.sh) pueden ayudarte a instalar requisitos que falten. Las aplicaciones de IA se instalan por separado.
 
-Cuatro programas: **Node.js 18+**, **npm**, **npx** y **git**. 🙌 **No tienes que instalarlos tú.**
+### Qué comprueba cada opción
 
-### 3.1 🔎 Compruébalo sin instalar nada
+| Quieres comprobar… | Comando desde la raíz del repositorio |
+|---|---|
+| Requisitos del sistema y cuatro destinos clásicos | `node bin/vibe-coding-skills.cjs --check` |
+| Destinos compatibles con una portable, sin copiar archivos | `node bin/vibe-coding-skills.cjs --skills=revision-documental --dry-run` |
+| Qué haría el instalador con todo el catálogo | `node bin/vibe-coding-skills.cjs --all --dry-run` |
 
-**🪟 Windows (PowerShell)**
+**Si aún no tienes Node**, puedes consultar los requisitos con el script de tu sistema. Si falta alguno, el diagnóstico termina antes de mostrar el catálogo clásico.
+
+**🪟 Windows · PowerShell**
 
 ```powershell
-$env:VIBE_SKILLS_CHECK=1; irm https://raw.githubusercontent.com/bigfito/vibe-coding-skills/main/install.ps1 | iex
+& ([scriptblock]::Create((Invoke-RestMethod https://raw.githubusercontent.com/bigfito/vibe-coding-skills/main/install.ps1))) --check
 ```
 
 **🍎 macOS · 🐧 Linux**
@@ -228,401 +170,260 @@ $env:VIBE_SKILLS_CHECK=1; irm https://raw.githubusercontent.com/bigfito/vibe-cod
 curl -fsSL https://raw.githubusercontent.com/bigfito/vibe-coding-skills/main/install.sh | bash -s -- --check
 ```
 
-Te responde dos cosas y **termina sin tocar nada**:
+### Qué ocurre si falta un requisito
 
-1. ✅ Si tu sistema tiene lo necesario, y con qué comando instalaría lo que falte.
-2. ✅ Qué asistentes tienes instalados y en qué carpeta quedarían las skills de cada uno.
-
-Funciona **aunque todavía no tengas Node.js**.
-
-### 3.2 🤔 Qué hace el instalador en cada caso
-
-| Situación | Qué hace |
-|---|---|
-| ✅ No te falta nada | Sigue de largo y te muestra el menú |
-| 📦 Falta algo y hay gestor de paquetes | Te enseña la orden exacta, **te pide permiso** y lo instala |
-| 🚫 Dices que no | No toca nada; te deja las instrucciones para hacerlo a mano |
-| 🤖 Nadie puede responder (script automático) | Se detiene: **nunca instala sin autorización** |
-| 🔐 Tu sistema pide contraseña | Te la pide la propia orden `sudo`, no el instalador |
-| ❓ No hay gestor de paquetes conocido | Te dice cómo instalarlo a mano, paso a paso |
-| 🕰️ Tu Linux solo trae un Node antiguo | Te lo dice y te da los comandos de `nvm` |
-| 🙅 No quieres instalar nada | Te ofrece el **[modo sin Node](#33--modo-sin-node)** |
-| 🧩 No tienes ningún asistente instalado | Te lo dice y te deja seguir: las carpetas quedan listas |
-| 🔄 Se instaló pero la terminal no lo ve | Te avisa de que la cierres y la vuelvas a abrir |
+Los scripts buscan un gestor de paquetes, muestran la orden y piden autorización antes de ejecutarla. Si aceptas, vuelven a comprobar los programas. Si falta el gestor, no tienes permisos o prefieres hacerlo por tu cuenta, consulta las instrucciones que muestra la terminal. Es posible que necesites abrir una nueva terminal para actualizar el `PATH`.
 
 > [!IMPORTANT]
-> En todos los casos **comprueba el resultado**: después de instalar verifica que los programas existan de verdad, en lugar de fiarse de que el gestor dijera que fue bien.
+> `--yes` puede autorizar también la instalación de requisitos. Añade `--no-install` para impedirla. Para simular la copia usa `--dry-run` con el comando de Node. Al ejecutar los scripts de arranque, combina `--dry-run` con `--no-install` porque la comprobación de requisitos precede a la simulación. Los comandos remotos pueden descargar archivos temporales o utilizar la caché de npm.
 
-**Lo que el instalador *no* hace:** ❌ no cambia versiones que ya te funcionan · ❌ no instala nada fuera de esos cuatro programas · ❌ no modifica tu sistema si respondes que no.
+### Modo sin Node
 
-Los únicos archivos que escribe son las carpetas de skills de la tabla de [4](#4--global-o-por-proyecto) y, en la instalación global, el bloque del índice dentro de `~/.junie/AGENTS.md` y `~/.gemini/AGENTS.md` — entre marcas y sin tocar el resto del archivo.
+`--sin-node` copia únicamente las **siete skills clásicas**. Si incluyes una portable en `--skills=`, el instalador indicará que la omite. Para las tres portables usa Node, que permite verificar las aplicaciones de destino.
 
-### 3.3 🪶 Modo sin Node
-
-¿No puedes instalar Node (sin permisos de administrador) o no quieres? Las skills son solo archivos de texto:
+```powershell
+& ([scriptblock]::Create((Invoke-RestMethod https://raw.githubusercontent.com/bigfito/vibe-coding-skills/main/install.ps1))) --sin-node
+```
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/bigfito/vibe-coding-skills/main/install.sh | bash -s -- --sin-node
 ```
 
-```powershell
-$env:VIBE_SKILLS_SIN_NODE=1; irm https://raw.githubusercontent.com/bigfito/vibe-coding-skills/main/install.ps1 | iex
-```
-
-Descarga las skills, te pregunta dónde las quieres y las copia. **Nada más.** Y si dices que **no** a instalar Node durante la instalación normal, el propio instalador te ofrece este camino.
-
-> [!NOTE]
-> Para las siete skills clásicas, su **menú** es más corto, porque no pregunta qué skills quieres. El resultado es idéntico, archivo por archivo, y las banderas `--skills=`, `--envs=`, `--dir=`, `--global`, `--local`, `--force` y `--yes` funcionan igual que en la instalación normal.
+El menú abreviado pregunta por el ámbito y las herramientas. Si quieres una selección concreta, indica `--skills=`. También admite `--envs=` con selectores clásicos, `--dir=`, `--global`, `--local`, `--scope=`, `--dry-run`, `--force` y `--yes`.
 
 ---
 
-## 4. 🌍 ¿Global o por proyecto?
+## 4. Compatibilidad y rutas
 
-| | 🌍 **Global** | 📁 **Por proyecto** |
+| Ámbito | Cuándo elegirlo | Opción |
 |---|---|---|
-| **Dónde** | Tu carpeta personal | La carpeta del proyecto |
-| **Para qué** | Todos tus proyectos, también los de mañana | Solo ese proyecto |
-| **Se comparte con tu equipo** | ❌ No | ✅ Sí, si lo subes a git |
-| **Cómo pedirlo** | `--global` *(por defecto)* | `--local` |
+| Global | Quieres usar las skills en todos tus proyectos con el mismo perfil | `--global`, predeterminado sin menú |
+| Por proyecto | Quieres compartirlas en un repositorio o limitar su alcance | `--local` |
+| Ambos | Necesitas una copia personal y otra del proyecto | `--global --local` o `--scope=global,proyecto` |
+
+`--dir=` fija la carpeta del proyecto y debe apuntar a un directorio existente. Combínalo con `--local` para instalar allí. Sin `--dir=`, el destino local es la carpeta actual. En Windows, `~` representa tu carpeta de usuario.
+
+### Destinos portables
+
+El menú muestra los clientes compatibles con las skills seleccionadas. Después, el instalador verifica cada aplicación o CLI por separado y solo planifica la copia en los destinos que pudo verificar. Añade el nombre de la skill a la ruta de la tabla. Por ejemplo, la copia global para Codex queda en `~/.agents/skills/context-synchronization/SKILL.md`.
+
+| Herramienta | Selectores de `--envs=` | Portables disponibles | Global | Por proyecto |
+|---|---|---|---|---|
+| [Codex](https://learn.chatgpt.com/docs/build-skills) | `codex-desktop`, `codex-cli` | Las tres | `~/.agents/skills` | `.agents/skills` |
+| [Google Antigravity](https://antigravity.google/docs/skills/) | `antigravity-desktop`, `antigravity-cli` | Las tres | `~/.gemini/config/skills` | `.agents/skills` |
+| [Grok Build, Agents Window](https://docs.grok.com/build/agents-window/skills) | `grok-build` | Las tres | `~/.agents/skills` | `.agents/skills` |
+| [Kimi Code](https://www.kimi.com/code/docs/en/kimi-code-desktop/settings-and-extensions.html) | `kimi-desktop`, `kimi-cli` | Las tres | `~/.agents/skills` | `.agents/skills` |
+| [Kimi Work en Windows](https://www.kimi.com/en/help/kimi-work/overview) | `kimi-work` | Las tres | `%APPDATA%/kimi-desktop/daimon-share/daimon/skills` | `.agents/skills` |
+| [VS Code con Copilot](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) | `vscode` | Las tres | `~/.copilot/skills` | `.github/skills` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `claude-desktop`, `claude-cli` | Revisión y sincronización | `~/.claude/skills` | `.claude/skills` |
+| [Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/) | `qwen-desktop`, `qwen-cli` | Revisión y sincronización | `~/.qwen/skills` | `.qwen/skills` |
+| [DeepSeek Harness](https://www.deepseek.com/en/download/) | `deepseek-desktop` | Ejecución por fases | `~/.dsh/skills` | `.dsh/skills` |
+
+- **Rutas compartidas.** Si eliges varios clientes que leen la misma ruta, se escribe una sola copia por skill. Otros clientes también pueden verla. La presencia de esa carpeta por sí sola no confirma que tengas instalada la aplicación de escritorio.
+- **Claude Code.** El instalador respeta `CLAUDE_CONFIG_DIR`. Para el destino global de las portables debe ser una ruta absoluta.
+- **DeepSeek Harness.** Si `DSH_HOME` apunta a otra carpeta que `~/.dsh`, el instalador omite la copia global.
+- **Grok Build.** Cuando el producto figura como Cursor, el instalador comprueba además la marca interna de Grok Build.
+- **VS Code.** Se comprueba la versión del editor (1.109 o posterior) y la presencia de Copilot Chat, integrado o instalado.
+- **Kimi Work.** Abre Work en la aplicación Kimi para inicializar el catálogo. Tras instalar, ve a **Work → Plugins → Skills → Added**, abre la ficha y pulsa **Use**. Los selectores de Kimi Code corresponden a clientes diferentes.
+
+### Destinos clásicos
+
+Las clásicas permiten preparar las carpetas aunque el instalador no detecte la aplicación. Elige solo los destinos que necesites.
+
+| Herramienta | Selector | Global | Por proyecto |
+|---|---|---|---|
+| 🤖 Claude Code | `claude` | `~/.claude/skills/` y `~/.claude/agents/` | `.claude/skills/` y `.claude/agents/` |
+| ✨ Cursor | `cursor` | `~/.cursor/rules/` | `.cursor/rules/` |
+| 🧠 Junie | `junie` | `~/.junie/rules/` e índice en `~/.junie/AGENTS.md` | `.junie/rules/` |
+| 🚀 Antigravity | `antigravity` | `~/.gemini/antigravity/rules/`, `~/.gemini/antigravity/global_workflows/` e índice en `~/.gemini/AGENTS.md` | `.agents/rules/` y `.agents/workflows/` |
+
+En Claude Code, las definiciones de agentes corresponden a `prototype-kickoff`. Si Cursor no carga las reglas globales de tu versión, revisa **Settings → Rules**. En Junie y Antigravity, el instalador actualiza el índice global entre marcas y conserva el texto exterior. Incluye en cada instalación las skills que quieras mantener en ese índice.
 
 > [!TIP]
-> **Lo normal es la global.** La instalación por proyecto tiene sentido cuando quieres que tu equipo reciba las mismas skills al clonar el repositorio.
-
-Si eliges **por proyecto** y no estás dentro de la carpeta del proyecto, el instalador te la preguntará: puedes **arrastrar la carpeta hasta la ventana** de la terminal y pulsar Enter. También puedes indicarla de antemano con `--dir=/ruta/de/mi/proyecto`.
-
-<details>
-<summary><b>📂 Dónde queda cada archivo</b></summary>
-
-<br>
-
-| Herramienta | 🌍 Global | 📁 Por proyecto |
-|---|---|---|
-| 🤖 Claude Code | `~/.claude/skills/` y `~/.claude/agents/` | `.claude/skills/` y `.claude/agents/` |
-| ✨ Cursor | `~/.cursor/rules/` | `.cursor/rules/` |
-| 🧠 Junie | `~/.junie/rules/` + índice en `~/.junie/AGENTS.md` | `.junie/rules/` |
-| 🚀 Antigravity | `~/.gemini/antigravity/` + índice en `~/.gemini/AGENTS.md` | `.agents/rules/` y `.agents/workflows/` |
-
-- En Windows, `~` es tu carpeta de usuario (`C:\Users\TuNombre`).
-- Son **carpetas ocultas** (empiezan por punto). Para verlas: macOS **⌘ + Shift + .** en Finder; Windows **Ver → Elementos ocultos**.
-- Si usas `CLAUDE_CONFIG_DIR`, Claude Code se instala ahí en lugar de en `~/.claude`.
-
-</details>
-
-<details>
-<summary><b>⚠️ Un detalle por herramienta (importante para la instalación global)</b></summary>
-
-<br>
-
-Las cuatro documentan su carpeta personal de forma distinta:
-
-- 🤖 **Claude Code** — documenta `~/.claude/skills` como carpeta personal: lo que se instala ahí se carga en todas tus sesiones. ✅ Nada más que hacer.
-- ✨ **Cursor** — su vía oficial son las *User Rules* (Ajustes → Rules), que son texto en la configuración, no archivos. Las versiones que leen `~/.cursor/rules` tomarán las skills de ahí; si la tuya no lo hace, copia el contenido de la regla que te interese en Ajustes.
-- 🧠 **Junie** — lee sus guías globales de `~/.junie/AGENTS.md`. Las reglas se copian a `~/.junie/rules/` y en ese archivo se añade **un índice** que las señala.
-- 🚀 **Antigravity** — igual: las reglas van a `~/.gemini/antigravity/` y el índice a `~/.gemini/AGENTS.md`. Las versiones recientes también leen **Skills nativas**; para instalarlas en ese formato, mira [Skills nativas de Google Antigravity](#8--opciones-avanzadas) en las opciones avanzadas.
-
-> [!NOTE]
-> El índice va entre marcas (`<!-- vibe-coding-skills: inicio -->` … `<!-- vibe-coding-skills: fin -->`). Se reescribe entero en cada instalación y **nunca toca lo que hayas escrito alrededor**.
-
-</details>
+> Para combinar ambos catálogos en Claude Code, usa por ejemplo `--skills=java-developer,revision-documental --envs=claude,claude-cli`. Para Antigravity, `antigravity` instala las reglas y flujos clásicos, mientras que `antigravity-desktop` y `antigravity-cli` instalan las portables. También puedes elegir el [formato nativo de las clásicas](#skills-clásicas-en-formato-nativo-de-antigravity).
 
 ---
 
 ## 5. 🚀 Instalación en 4 pasos
 
-Ya sabes **qué skills hay**, **qué necesita tu computador** y **dónde van a quedar**. Esto es lo único que falta hacer.
+Si ya conoces las opciones, puedes [instalar sin menú](#8-opciones-avanzadas).
 
-> [!NOTE]
-> Si nunca has usado una terminal, no te preocupes: sigue estos pasos en orden. Toma unos **tres minutos**.
+### 5.1 Abre la terminal
 
-### 5.1 🖥️ Abre la terminal
+En Windows abre **PowerShell** desde Inicio. En macOS abre **Terminal** con Spotlight. En Linux busca **Terminal** en el menú de aplicaciones. Si vas a instalar por proyecto, sitúate en su carpeta.
 
-La terminal es una ventana donde se escriben comandos en lugar de hacer clic. Viene incluida en todos los sistemas.
+### 5.2 Ejecuta el instalador
 
-<details>
-<summary><b>🪟 En Windows</b></summary>
+Puedes elegir cualquiera de estas vías.
 
-1. Pulsa la tecla **Windows**.
-2. Escribe `PowerShell`.
-3. Haz clic en **Windows PowerShell**.
+**Con Node y Git disponibles**, abre el menú desde la terminal.
 
-</details>
-
-<details>
-<summary><b>🍎 En macOS</b></summary>
-
-1. Pulsa **Command (⌘) + Barra espaciadora**.
-2. Escribe `Terminal`.
-3. Pulsa **Enter**.
-
-</details>
-
-<details>
-<summary><b>🐧 En Linux</b></summary>
-
-1. Pulsa **Ctrl + Alt + T**.
-2. O busca "Terminal" en tus aplicaciones.
-
-</details>
-
-Se abrirá una ventana con texto y un cursor parpadeando. Es normal que se vea vacía. 👌
-
----
-
-### 5.2 ▶️ Ejecuta el instalador
-
-Elige **una** de las dos opciones.
-
-#### 🖱️ Opción A — Doble clic (sin escribir nada)
-
-Descarga el lanzador de tu sistema desde la carpeta [`lanzadores/`](lanzadores) y ábrelo:
-
-| Sistema | Archivo | Cómo abrirlo |
-|:---:|---|---|
-| 🪟 Windows | `instalar-windows.bat` | Doble clic. Si sale un aviso azul: **Más información → Ejecutar de todas formas**. |
-| 🍎 macOS | `instalar-macos.command` | **Clic derecho → Abrir → Abrir** la primera vez. |
-| 🐧 Linux | `instalar-linux.sh` | Clic derecho → **Ejecutar como programa**. |
-
-Se abre una ventana y el instalador te va preguntando. **No hay que escribir comandos.**
-
-#### ⌨️ Opción B — Una línea en la terminal
-
-Copia la línea de tu sistema, pégala y pulsa **Enter**.
-
-**🪟 Windows (PowerShell)**
-
-```powershell
-irm https://raw.githubusercontent.com/bigfito/vibe-coding-skills/main/install.ps1 | iex
+```bash
+npx github:bigfito/vibe-coding-skills
 ```
 
-**🍎 macOS · 🐧 Linux**
+**Sin requisitos preparados**, usa el script de tu sistema. Los comandos descargan y ejecutan el instalador de `main`. Puedes revisar [el script de Windows](install.ps1) o [el de macOS y Linux](install.sh) antes de usarlo.
+
+```powershell
+Invoke-RestMethod https://raw.githubusercontent.com/bigfito/vibe-coding-skills/main/install.ps1 | Invoke-Expression
+```
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/bigfito/vibe-coding-skills/main/install.sh | bash
 ```
 
-> [!TIP]
-> **Para pegar en la terminal:** en Windows haz **clic derecho**; en macOS **⌘ + V**; en Linux **Ctrl + Shift + V**.
+**Con doble clic**, descarga el [lanzador de Windows](lanzadores/instalar-windows.bat), [macOS](lanzadores/instalar-macos.command) o [Linux](lanzadores/instalar-linux.sh) y ábrelo. Si tu sistema impide abrirlo, revisa el archivo y las políticas del equipo antes de continuar.
+
+### 5.3 Elige las skills, los destinos y el ámbito
+
+Si faltan requisitos, revisa primero la orden que propone el instalador y responde si autorizas ejecutarla. Si la carpeta actual no parece un proyecto, el menú de Node puede pedirte otra ubicación.
+
+1. **Skills.** Escribe números separados por comas, un rango como `1-3` o pulsa Enter para elegir las diez. Las tres portables aparecen al final de la lista.
+2. **Herramientas.** El menú muestra los destinos correspondientes a tu selección. Enter selecciona todos los que se muestran. Para las clásicas, esto puede crear carpetas de aplicaciones que no tienes instaladas.
+3. **Ámbito.** Elige `1` para global, `2` para el proyecto o `3` para ambos. Enter acepta la opción global.
+
+Revisa las rutas y las omisiones del plan antes de confirmar la copia. Para cancelar responde `n`.
+
+### 5.4 Comprueba que funcionó
+
+El total cuenta **archivos copiados**. Para cada destino portable busca `Instalada y verificada` o `Ya instalada y verificada`. Si repites la instalación y los archivos coinciden, el contador puede quedar en cero.
+
+Abre una sesión nueva en el asistente y busca la skill por nombre. Para una comprobación de solo lectura, elige `context-synchronization` y escribe `SYNC_CONTEXT` en el chat. Si instalaste `solution-architect`, pídele que te ayude a diseñar una aplicación de inventario y comprueba que comienza por recopilar requisitos.
 
 ---
 
-### 5.3 🙋 Responde tres preguntas
+## 6. Solución de problemas
 
-El instalador revisa primero tu computador. Si le falta algo, **te lo dice y te pide permiso**:
-
-```text
-  Faltan requisitos para poder continuar:
-   • git: no está instalado  — npx lo necesita para descargar el paquete
-
-  Puedo instalarlos con APT:
-      sudo apt-get update
-      sudo apt-get install -y git
-
-  ¿Los instalo ahora? [S/n]
-```
-
-👉 Pulsa **Enter** y los instala. Responde `n` y **no toca nada**: te deja las instrucciones para hacerlo a mano.
-
-Después vienen las tres preguntas:
-
-**1️⃣ ¿Qué skills quieres?**
-
-```text
-   1. aws-expert          Arquitectura, serverless, CloudOps...
-   2. gcp-expert          Arquitectura, datos, redes...
-   3. java-developer      Java 25 y Spring Boot...
-
-Números separados por coma (p. ej. 1,3,5-7) o Enter para todas:
-```
-
-- ⏎ **Enter** → todas
-- ✏️ `2,4,5` → solo esas
-- ➖ `1-3` → un rango (las skills 1, 2 y 3)
-
-**2️⃣ ¿En qué herramientas?** Enter para todas (no estorba tenerlas).
-
-**3️⃣ ¿Dónde las instalo?** Antes de preguntarlo te muestra lo que encontró:
-
-```text
-Herramientas detectadas en este computador
-  Claude Code                      detectada
-    global:   ~/.claude
-    proyecto: .claude
-  Cursor                           no detectada
-
-¿Dónde quieres instalarlas?
-   1. Global — en tu carpeta personal, disponibles en todos tus proyectos
-   2. Solo en este proyecto
-   3. En los dos sitios
-```
-
-👉 Pulsa **Enter** para la **global**: así sirven para cualquier proyecto que empieces después.
-
----
-
-### 5.4 🎉 Comprueba que funcionó
-
-Verás un mensaje como este:
-
-```text
-✓ 96 archivo(s) instalados.
-```
-
-Ahora abre tu asistente y pídele algo relacionado, por ejemplo:
-
-> *"Quiero construir una aplicación para gestionar inventario"*
-
-Si instalaste `solution-architect`, en lugar de lanzarse a escribir código debería **empezar haciéndote preguntas**. 🎯
-
-> [!IMPORTANT]
-> Si el asistente ya estaba abierto, **ciérralo y vuelve a abrirlo** para que cargue las skills nuevas.
-
----
-
-## 6. 🆘 Si algo sale mal
-
-| 😕 Lo que ves | 💡 Qué significa y qué hacer |
+| Lo que ves | Qué hacer |
 |---|---|
-| `Faltan requisitos para poder continuar` | Normal la primera vez. Pulsa **Enter** y los instala por ti. |
-| `No hay terminal interactiva` | Nadie puede responder. Repite añadiendo `--yes` al final. |
-| `Se instaló, pero todavía falta…` | Se instaló, pero tu terminal no lo ve. **Ciérrala, ábrela** y repite. |
-| `Hace falta sudo…` | Tu usuario no puede instalar programas. Pide ayuda a quien administre el equipo, o usa `nvm`. |
-| `curl: command not found` en Windows | Estás usando el comando de macOS. Usa la línea de **PowerShell**. |
-| `ya existían y no se tocaron` | Ya las tenías. Para reemplazarlas, añade `--force` al final. |
-| No pasa nada al pegar | Puede que no se pegara. Prueba **clic derecho** (Windows) o **⌘ + V** (macOS). |
-| La ventana del lanzador se cierra sola | Ábrelo desde la terminal para leer el mensaje: `bash instalar-macos.command`. |
-| macOS dice que no se puede abrir | Es el aviso para archivos de internet. **Clic derecho → Abrir → Abrir**. |
-| Instaló, pero el asistente no cambia | Cierra y vuelve a abrir el asistente. En Cursor, mira **Settings → Rules**. |
+| `--check` muestra solo cuatro herramientas | Es el diagnóstico clásico. Para ver las portables, usa `--skills=nombre --dry-run` con el instalador de Node. |
+| `NOT_INSTALLED` | Comprueba que esté instalado el cliente elegido. Si es una CLI, comprueba que su ejecutable esté en el `PATH` de esa terminal. |
+| `DETECTED_UNVERIFIED` o `INSTALLED_UNSUPPORTED_VERSION` | Revisa identidad del producto, versión, perfil y complementos. El instalador omite destinos que no puede verificar. |
+| `DETECTION_FAILED` | Revisa el mensaje de la consulta y los permisos. Repite la simulación desde una terminal de confianza. |
+| `Sin destinos verificados` | Comprueba que combinaste la skill con el selector correcto. En particular, `claude` y `claude-cli` corresponden a catálogos distintos. |
+| `No hay terminal interactiva` | Especifica `--skills=nombre` o `--all` junto con `--yes`. Para simular, elige las skills y añade `--dry-run`. |
+| `Omitida por conflicto` | El instalador compara los archivos de la portable byte a byte. Incluso un cambio de finales de línea entre LF y CRLF basta para omitirla. Revisa el archivo indicado antes de usar `--force`. |
+| Faltan requisitos o no se detectan tras instalarlos | Abre una terminal nueva y repite `--check`. Si usas WSL, comprueba los requisitos de Linux dentro de WSL. |
+| El instalador solo diagnostica o entra siempre en modo sin Node | Revisa las [variables de entorno](#variables-de-entorno) que siguen definidas en tu terminal. |
+| La skill no aparece en el asistente | Comprueba el perfil, el ámbito y la carpeta del proyecto. Abre otra sesión o reinicia el cliente. En Kimi Work, vuelve a entrar en la pestaña Skills. |
 
----
+## 7. Mantenimiento
 
-## 7. 🔧 Mantenimiento
+**Consultar la versión.** Ejecuta `node bin/vibe-coding-skills.cjs --version` desde el repositorio o `npx github:bigfito/vibe-coding-skills --version` desde otra carpeta. Consulta [RELEASES.md](RELEASES.md) para las versiones publicadas.
 
-- 🔢 **Saber qué versión tienes:** añade `--version` a cualquiera de las líneas del paso [5.2](#52--ejecuta-el-instalador). Lo que trae cada versión está en [RELEASES.md](RELEASES.md).
-- 🔄 **Actualizar:** repite el paso [5.2](#52--ejecuta-el-instalador) añadiendo `--force`, para que reemplace los archivos anteriores.
-- 🗑️ **Quitar las skills:** borra las carpetas de la tabla de [¿Global o por proyecto?](#4--global-o-por-proyecto). No hay desinstalador porque no hace falta: solo son archivos de texto. Si las instalaste globalmente, borra además el bloque entre `<!-- vibe-coding-skills: inicio -->` y `<!-- vibe-coding-skills: fin -->` de `~/.junie/AGENTS.md` y `~/.gemini/AGENTS.md`.
-- 👥 **Trabajo en equipo:** si tu proyecto usa git, sube las carpetas al repositorio (`git add .claude .cursor .junie .agents`). Así todo el equipo obtiene el mismo comportamiento sin instalar nada.
+**Actualizar.** Usa una copia actualizada de `main` o el comando de `npx`. Repite tu selección de skills, destinos y ámbito con `--dry-run`. Las clásicas conservan los archivos existentes y regeneran los índices globales de Junie y Antigravity. Las portables completan los archivos faltantes cuando el resto coincide. Si un archivo del paquete difiere, se omite esa skill en ese destino. Para aplicar el plan, quita `--dry-run`. Añade `--force` solo si quieres reemplazar los archivos del paquete y ya respaldaste tus cambios.
 
----
+**Desinstalar.** Conserva los directorios compartidos, que pueden contener configuraciones y skills de otras fuentes.
 
-## 8. ⚙️ Opciones avanzadas
+- Para una portable, retira solo la subcarpeta con el nombre de esa skill en las [rutas elegidas](#destinos-portables). Todos los clientes que lean esa copia dejarán de verla.
+- Para una clásica, consulta su `INSTALL.md` en [`skills/`](skills/) e identifica las reglas, flujos, recursos y agentes propios de la skill. Retira únicamente esos archivos. En Junie y Antigravity globales actualiza el índice de `AGENTS.md`. Si quitas todas las clásicas puedes borrar el bloque generado entre las marcas de `vibe-coding-skills`, preservando el resto.
+- Si piensas retomar una implementación, conserva su registro de progreso. Los informes de auditoría también pertenecen al proyecto.
 
-<details>
-<summary><b>Saltarse el menú y automatizar la instalación</b></summary>
+**Compartir con el equipo.** Instala con `--local`. Revisa `git status --short` y añade a Git únicamente los archivos que quieras distribuir. Evita incluir ajustes personales, credenciales o carpetas completas de otros asistentes.
 
-<br>
+## 8. Opciones avanzadas
+
+### Instalación sin menú
+
+Simula las combinaciones antes de aplicarlas. El primer ejemplo selecciona las dos portables compatibles con Claude Code CLI. El segundo combina una clásica y una portable en Antigravity para el proyecto actual.
 
 ```bash
-npx github:bigfito/vibe-coding-skills --all --envs=claude,cursor --yes      # global
-npx github:bigfito/vibe-coding-skills --all --local --yes                   # solo este proyecto
-npx github:bigfito/vibe-coding-skills --all --scope=global,proyecto --yes   # los dos
-npx github:bigfito/vibe-coding-skills --skills=gcp-expert,project-manager --envs=claude --yes
-npx github:bigfito/vibe-coding-skills --all --dry-run                       # simula, no escribe nada
+npx github:bigfito/vibe-coding-skills --all --envs=claude-cli --global --dry-run
+npx github:bigfito/vibe-coding-skills --skills=java-developer,context-synchronization --envs=antigravity,antigravity-cli --local --dry-run
 ```
+
+Para automatizar la instalación, sustituye `--dry-run` por `--yes --no-install` cuando ya estén disponibles los requisitos.
 
 | Opción | Efecto |
 |---|---|
-| `--skills=a,b` | Instala solo esas skills |
-| `--dir=ruta` | Carpeta del proyecto donde instalar (por defecto, la actual) |
-| `--global` | En tu carpeta personal: sirve para todos tus proyectos *(por defecto sin menú)* |
-| `--local` | Solo en este proyecto |
-| `--scope=a,b` | Ámbitos: `global`, `proyecto`; indica los dos para instalar en ambos |
-| `--envs=a,b` | Destinos: `claude`, `cursor`, `junie`, `antigravity` |
-| `--all` | Todas las skills |
-| `--yes`, `-y` | Sin pedir confirmación |
-| `--force` | Sobrescribe lo ya instalado |
-| `--dry-run` | Muestra qué haría, sin tocar nada |
-| `--check` | Solo diagnostica: no instala ni cambia nada |
-| `--no-install` | Nunca instala requisitos: solo dice qué falta |
-| `--sin-node` | Copia las skills sin Node *(solo en `install.sh` e `install.ps1`)* |
+| `--skills=a,b` | Selecciona nombres de skills y omite el menú de Node |
+| `--all` | Selecciona el catálogo completo de Node. Cada destino recibe solo las skills compatibles |
+| `--envs=a,b` | Limita los [destinos](#4-compatibilidad-y-rutas). Para omitir el menú de Node, combínala con `--skills=` o `--all` |
+| `--dir=ruta` | Define la carpeta del proyecto. Usa comillas si contiene espacios |
+| `--global` | Instala en el perfil personal |
+| `--local`, `--proyecto` | Instala en el proyecto |
+| `--scope=global,proyecto` | Selecciona ambos ámbitos. También se acepta `--ambito=` |
+| `--yes`, `-y` | Acepta las confirmaciones. Por sí sola no elige las skills |
+| `--force` | Permite sobrescribir archivos existentes del paquete |
+| `--dry-run` | Simula la copia de skills |
+| `--check`, `--doctor` | Diagnostica requisitos y destinos clásicos |
+| `--no-install` | Impide instalar requisitos del sistema. Con el entorno completo se pueden copiar skills |
+| `--sin-node` | Copia solo el catálogo clásico desde `install.sh` o `install.ps1` |
 | `--version`, `-v` | Muestra la versión y termina |
-| `--help` | Ayuda |
+| `--help`, `-h` | Muestra la ayuda del instalador de Node y los selectores por skill |
 
-Para las siete skills clásicas, todas funcionan igual por los dos caminos (con Node y con `--sin-node`), salvo `--sin-node` mismo, que solo tiene sentido en los arranques `install.sh` e `install.ps1`.
+### Variables de entorno
 
-**Variables de entorno** (útiles en PowerShell, donde `irm … | iex` no admite argumentos):
+Los scripts de arranque aceptan estas variables. Resultan útiles cuando ejecutas el instalador desde PowerShell mediante `Invoke-RestMethod … | Invoke-Expression`. Si las defines en tu terminal, seguirán afectando a las siguientes ejecuciones de esa sesión hasta que las retires.
 
-| Variable | Equivale a |
+| Variable | Efecto |
 |---|---|
-| `VIBE_SKILLS_ASSUME_YES=1` | `--yes` |
-| `VIBE_SKILLS_NO_INSTALL=1` | `--no-install` |
-| `VIBE_SKILLS_CHECK=1` | `--check` |
-| `VIBE_SKILLS_SIN_NODE=1` | `--sin-node` *(solo en los arranques)* |
-| `VIBE_SKILLS_AMBITO=global` | `--global` |
+| `VIBE_SKILLS_ASSUME_YES=1` | Autoriza los requisitos del arranque. Para la confirmación de copia de Node usa `--yes` explícitamente |
+| `VIBE_SKILLS_NO_INSTALL=1` | Desactiva la instalación automática de requisitos |
+| `VIBE_SKILLS_CHECK=1` | Activa el diagnóstico |
+| `VIBE_SKILLS_SIN_NODE=1` | Activa el modo sin Node en los scripts de arranque |
+| `VIBE_SKILLS_AMBITO=global` | Fija el ámbito. También admite `proyecto` |
 
-> [!NOTE]
-> Antes se llamaban `AGENT_SKILLS_*`. Esos nombres **siguen funcionando**, así que no hace falta cambiar nada de lo que ya tuvieras escrito.
+Se mantiene la compatibilidad con los nombres anteriores que empiezan por `AGENT_SKILLS_`.
 
-</details>
+### Instalación manual
 
-<details>
-<summary><b>Instalación manual y detalles técnicos</b></summary>
+Las siete clásicas incluyen un `INSTALL.md` y un paquete `.skill` por especialidad en [`skills/`](skills/). Para los destinos portables, el [instalador](lib/loop-install.mjs) copia y verifica el conjunto de archivos de cada skill. Si una herramienta admite la instalación manual, conserva la carpeta completa, incluidas sus referencias, plantillas, metadatos y scripts.
 
-<br>
+El instalador usa módulos nativos de Node. Los scripts de arranque reconocen Homebrew en macOS, APT, DNF/YUM, pacman, apk y zypper en Linux, y winget, Chocolatey o Scoop en Windows.
 
-- 📄 **Instalación manual:** cada skill clásica tiene su `INSTALL.md` dentro de [`skills/`](skills), con los cuatro caminos explicados, y un archivo `.skill` que se instala directamente en Claude.ai o Cowork.
-- 🧰 **Requisitos:** Node.js 18+, npm, npx y git. Sin dependencias externas: solo módulos nativos de Node.
-- 📦 **Gestores de paquetes que reconoce:** Homebrew (macOS); APT, DNF/YUM, pacman, apk y zypper (Linux y WSL); winget, Chocolatey y Scoop (Windows).
-- 🧩 **Antigravity:** las guías largas se instalan partidas en varios archivos numerados, porque esa herramienta limita el tamaño de cada archivo de reglas; se leen como un solo documento.
-- 🗂️ **solution-architect** incluye plantillas adicionales que el instalador copia junto a la regla.
+### Skills clásicas en formato nativo de Antigravity
 
-</details>
+Si prefieres las siete clásicas en formato de carpeta con `SKILL.md`, usa los auxiliares de una copia local del repositorio. Copian también los recursos de `references/`, `assets/` y `agents/` cuando existen. Los tres paquetes de [`portable/`](portable/) se instalan por separado con el instalador de Node.
 
-<details>
-<summary><b>🚀 Skills nativas de Google Antigravity</b></summary>
-
-<br>
-
-Antigravity documenta ahora **Skills** con el mismo formato que Claude Code: una carpeta por skill con su `SKILL.md`. En ese formato cada skill se instala **completa**, sin partir en archivos numerados ni índice en `~/.gemini/AGENTS.md`.
-
-El instalador principal sigue instalando reglas y flujos. Para instalar las Skills nativas, desde una **copia local del repositorio** (`git clone https://github.com/bigfito/vibe-coding-skills.git`):
-
-| | 🌍 Global | 📁 Por proyecto |
+| Sistema | Global | Por proyecto |
 |---|---|---|
-| **Dónde** | `~/.gemini/config/skills/` | `.agents/skills/` |
-| 🍎 🐧 **macOS · Linux** | `bash scripts/instalar-antigravity.sh` | `bash scripts/instalar-antigravity.sh --dir=/ruta/del/proyecto` |
-| 🪟 **Windows** | `powershell -ExecutionPolicy Bypass -File scripts\instalar-antigravity.ps1` | `powershell -ExecutionPolicy Bypass -File scripts\instalar-antigravity.ps1 -Dir C:\ruta\del\proyecto` |
-
-- Instala las siete skills y **reemplaza** la copia anterior de cada una, así que repetirlo sirve para actualizar.
-- Copia también `references/`, `assets/` y `agents/`, que los `SKILL.md` citan por ruta relativa.
+| Destino | `~/.gemini/config/skills/` | `.agents/skills/` |
+| macOS y Linux | `bash scripts/instalar-antigravity.sh` | `bash scripts/instalar-antigravity.sh --dir="/ruta/al/proyecto"` |
+| Windows | `powershell -File .\scripts\instalar-antigravity.ps1` | `powershell -File .\scripts\instalar-antigravity.ps1 -Dir "C:\ruta al proyecto"` |
 
 > [!WARNING]
-> Elige **un solo formato** para Antigravity. Si instalas las reglas (`--envs=antigravity`) **y** las Skills nativas, el asistente verá cada guía dos veces.
-
-</details>
+> Estos auxiliares reemplazan las copias de las siete clásicas sin pedir `--force`. Respalda tus personalizaciones y elige un solo formato por skill para evitar duplicar las guías con las reglas del selector `antigravity`.
 
 ---
 
-## 🔬 Para el dueño del repositorio
+## Pruebas y versiones
 
-**Pruebas de extremo a extremo** (usan gestores de paquetes simulados en carpetas temporales: no tocan el sistema ni tu carpeta personal):
+### Comprobar el instalador
+
+Desde la raíz del repositorio, con Node y Git, puedes ejecutar la [suite portable](tests/loop.test.mjs) en Windows, macOS y Linux. Cubre la detección, las rutas compartidas, conflictos de copia y reinstalación, además de la reanudación de fases, la puntuación documental y la inspección de repositorios Git temporales.
 
 ```bash
-npm run test:loop   # pruebas portables con Node
-bash tests/run-tests.sh   # regresiones clásicas en Linux
-npm test            # ambas suites
+npm run test:loop
 ```
 
-Cubren la sintaxis de los puntos de entrada, la detección de sistema y gestor, el diálogo de consentimiento (incluido que cancelar no instale nada), la instalación y su reverificación, los dos ámbitos y la copia de skills en las cuatro herramientas. Las de PowerShell se ejecutan si hay `pwsh` instalado, y se saltan si no.
+La [matriz de GitHub Actions](.github/workflows/loop.yml) ejecuta esa suite con Node 24 en los tres sistemas y con Node 18 en Ubuntu. Las aplicaciones simuladas comprueban las decisiones del instalador. Para verificar que un cliente real descubre la skill, sigue el [paso 5.4](#54-comprueba-que-funcionó).
 
-**Comprobación rápida** desde cualquier carpeta:
+Para las [pruebas de integración](tests/run-tests.sh) usa Linux o WSL con Node, npm, npx, Git y Python 3 instalados en Linux. El conjunto usa gestores simulados y carpetas temporales. Las pruebas de PowerShell requieren `pwsh` y se omiten si falta. Usa una copia sin espacios en la ruta para las pruebas de descarga local.
 
 ```bash
-npx github:bigfito/vibe-coding-skills --check
+bash tests/run-tests.sh   # solo integración y regresiones
+npm test                  # suite portable seguida de integración
 ```
 
-**Publicar una versión.** El versionamiento es secuencial: cada entrega sube un escalón, sin saltos.
+### Preparar una versión
+
+Elige un solo incremento según el cambio. Los ejemplos parten de la versión declarada `2.3.0`.
 
 ```bash
-bash scripts/version.sh parche     # 2.1.0 → 2.1.1   correcciones
-bash scripts/version.sh menor      # 2.1.0 → 2.2.0   funcionalidad nueva
-bash scripts/version.sh mayor      # 2.1.0 → 3.0.0   cambios incompatibles
+bash scripts/version.sh parche    # 2.3.0 → 2.3.1
+bash scripts/version.sh menor     # 2.3.0 → 2.4.0
+bash scripts/version.sh mayor     # 2.3.0 → 3.0.0
 ```
 
-El script actualiza `package.json` (la fuente de verdad), la versión escrita en los dos arranques y abre la sección correspondiente en [RELEASES.md](RELEASES.md) para que se escriba qué cambió. Después:
+El [script de versión](scripts/version.sh) actualiza [package.json](package.json), `install.sh` e `install.ps1` y abre una sección en [RELEASES.md](RELEASES.md). Completa las notas, ejecuta las pruebas y revisa el diff. El commit, la etiqueta anotada y el push son pasos separados. Sustituye `X.Y.Z` por la versión generada.
 
 ```bash
-git add -A && git commit -m "Versión X.Y.Z: …"
-git tag -a vX.Y.Z -m "Versión X.Y.Z" && git push --follow-tags
+git add package.json install.sh install.ps1 RELEASES.md
+git diff --cached
+git commit -m "Publicar la versión X.Y.Z"
+git tag -a vX.Y.Z -m "Versión X.Y.Z"
+git push --follow-tags
 ```
 
 ---
