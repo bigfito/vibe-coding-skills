@@ -30,6 +30,7 @@ Cada versión tiene una **etiqueta anotada** en el repositorio, sobre el commit 
 | 2.1.1 | `v2.1.1` | `355b2af` |
 | 2.2.0 | `v2.2.0` | `a8f1e38` |
 | 2.3.0 | `v2.3.0` | `6e0fe33` |
+| 2.4.0 | `v2.4.0` | [Ver en la publicación](https://github.com/bigfito/vibe-coding-skills/releases/tag/v2.4.0) |
 
 Para publicarlas en el remoto:
 
@@ -42,6 +43,38 @@ Cada entrega nueva añade la suya sobre su propio commit:
 ```bash
 git tag -a vX.Y.Z -m "Versión X.Y.Z" && git push --follow-tags
 ```
+
+---
+
+## 2.4.0 — 2026-12-14
+
+El catálogo pasa de siete a **diez skills**. Las tres nuevas se distribuyen en formato portable, con su propio `SKILL.md` y los recursos necesarios para cada tarea.
+
+### ✨ Novedades
+
+- **[`autonomous-implementation-loop`](https://github.com/bigfito/vibe-coding-skills/tree/v2.4.0/portable/autonomous-implementation-loop)** ejecuta una fase de un plan, comprueba sus criterios de aceptación y registra las pruebas. Si el trabajo se interrumpe, puede reanudarlo tras verificar que la evidencia sigue vigente.
+- **[`revision-documental`](https://github.com/bigfito/vibe-coding-skills/tree/v2.4.0/portable/revision-documental)** contrasta documentación, código y pruebas. Primero propone el alcance y espera tu decisión sobre el uso de subagentes. La auditoría genera seis informes con hallazgos, brechas, acciones correctivas, trazabilidad y bitácora.
+- **[`context-synchronization`](https://github.com/bigfito/vibe-coding-skills/tree/v2.4.0/portable/context-synchronization)** actualiza el contexto del asistente mediante una inspección local de solo lectura. Escribe `SYNC_CONTEXT` en el chat, añade `--full` para revisar todo el proyecto o `--report` para recibir un informe. Puedes combinar ambas opciones.
+
+### Instalación y compatibilidad
+
+El instalador de Node admite las portables en el perfil personal, en un proyecto o en ambos. Verifica cada cliente, evita duplicar copias en rutas compartidas y conserva los archivos distintos salvo que indiques `--force`.
+
+| Destinos | Skills portables disponibles |
+|---|---|
+| Codex, Google Antigravity, Grok Build, Kimi Code, Kimi Work en Windows y VS Code con Copilot | Las tres |
+| Claude Code y Qwen Code | Revisión documental y sincronización de contexto |
+| DeepSeek Harness | Ejecución de fases |
+
+Con Node.js 18 o posterior, npm, npx y Git, puedes simular la instalación global de las tres portables para esta versión.
+
+```bash
+npx github:bigfito/vibe-coding-skills#v2.4.0 --skills=autonomous-implementation-loop,revision-documental,context-synchronization --global --dry-run
+```
+
+Revisa los destinos y quita `--dry-run` para instalar. El modo `--sin-node` sigue disponible para las siete skills clásicas. La [guía de instalación](https://github.com/bigfito/vibe-coding-skills/blob/v2.4.0/README.md#4-compatibilidad-y-rutas) incluye los selectores y las rutas por aplicación.
+
+[Todos los cambios desde v2.3.0](https://github.com/bigfito/vibe-coding-skills/compare/v2.3.0...v2.4.0)
 
 ---
 

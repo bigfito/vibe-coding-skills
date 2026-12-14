@@ -40,7 +40,7 @@ npx github:bigfito/vibe-coding-skills --skills=autonomous-implementation-loop,re
 Revisa los destinos y quita `--dry-run` para instalar con confirmación. En PowerShell puedes usar `npx.cmd` si la política de ejecución bloquea `npx.ps1`. Si prefieres el menú o te faltan requisitos, sigue la [instalación en cuatro pasos](#5--instalación-en-4-pasos).
 
 > [!NOTE]
-> Las tres portables se incorporaron a `main` después de la etiqueta `v2.3.0`. Para usarlas, elige la rama `main` actual. El número que devuelve `--version` identifica la versión declarada del instalador y puede coincidir con una etiqueta anterior.
+> Las tres portables están disponibles desde la [versión 2.4.0](https://github.com/bigfito/vibe-coding-skills/releases/tag/v2.4.0). Para usar esa versión concreta, sustituye `github:bigfito/vibe-coding-skills` por `github:bigfito/vibe-coding-skills#v2.4.0` en los comandos de `npx`.
 
 ## 2. Catálogo de skills
 
@@ -408,23 +408,25 @@ npm test                  # suite portable seguida de integración
 
 ### Preparar una versión
 
-Elige un solo incremento según el cambio. Los ejemplos parten de la versión declarada `2.3.0`.
+Elige un solo incremento según el cambio. Los ejemplos parten de la versión `2.4.0`.
 
 ```bash
-bash scripts/version.sh parche    # 2.3.0 → 2.3.1
-bash scripts/version.sh menor     # 2.3.0 → 2.4.0
-bash scripts/version.sh mayor     # 2.3.0 → 3.0.0
+bash scripts/version.sh parche    # 2.4.0 → 2.4.1
+bash scripts/version.sh menor     # 2.4.0 → 2.5.0
+bash scripts/version.sh mayor     # 2.4.0 → 3.0.0
 ```
 
 El [script de versión](scripts/version.sh) actualiza [package.json](package.json), `install.sh` e `install.ps1` y abre una sección en [RELEASES.md](RELEASES.md). Completa las notas, ejecuta las pruebas y revisa el diff. El commit, la etiqueta anotada y el push son pasos separados. Sustituye `X.Y.Z` por la versión generada.
 
 ```bash
-git add package.json install.sh install.ps1 RELEASES.md
+git add package.json install.sh install.ps1 RELEASES.md README.md
 git diff --cached
 git commit -m "Publicar la versión X.Y.Z"
 git tag -a vX.Y.Z -m "Versión X.Y.Z"
 git push --follow-tags
 ```
+
+En GitHub Releases, selecciona la etiqueta recién publicada y usa la sección correspondiente de `RELEASES.md` como notas de la entrega.
 
 ---
 <div align="center">
