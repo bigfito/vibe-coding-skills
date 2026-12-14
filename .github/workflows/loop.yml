@@ -1,0 +1,36 @@
+name: Verificar el ciclo de implementación
+on:
+  push:
+    branches: ["feature/**"]
+    paths:
+      - ".github/workflows/loop.yml"
+      - "bin/**"
+      - "lib/**"
+      - "portable/**"
+      - "package.json"
+      - "tests/loop.test.mjs"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [24]
+        include:
+          - os: ubuntu-latest
+            node: 18
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm run test:loop

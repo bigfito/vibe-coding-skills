@@ -10,7 +10,7 @@
 [![Windows · macOS · Linux](https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-informational)](#5--instalación-en-4-pasos)
 [![Pruebas de extremo a extremo](https://img.shields.io/badge/pruebas-de%20extremo%20a%20extremo-success)](#-para-el-dueño-del-repositorio)
 
-7 skills · 4 herramientas · 3 minutos de instalación
+7 skills clásicas · 2 skills portables para implementación y auditoría
 
 </div>
 
@@ -22,7 +22,9 @@
   · 1.1 [Funcionan en cuatro herramientas](#11--funcionan-en-cuatro-herramientas)
   · 1.2 [Lo que hace el instalador por ti](#12--lo-que-hace-el-instalador-por-ti)
 
-**2.** [Las siete skills](#2--las-siete-skills)
+**2.** [Las siete skills clásicas](#2--las-siete-skills-clásicas)
+  · 2.1 [Ejecutar o reanudar una fase](#21-ejecutar-o-reanudar-una-fase)
+  · 2.2 [Revisión documental](#22-revisión-documental)
 
 **3.** [¿Qué necesita mi computador?](#3--qué-necesita-mi-computador)
   · 3.1 [Compruébalo sin instalar nada](#31--compruébalo-sin-instalar-nada)
@@ -68,7 +70,7 @@ Una **skill** es un documento de instrucciones que tu asistente de IA lee antes 
 | 🧠 | **IntelliJ IDEA Ultimate (Junie)** |
 | 🚀 | **Google Antigravity** |
 
-Puedes instalarlas en una o en todas.
+Puedes instalar las siete skills clásicas en una o en todas. La [skill de ejecución por fases](#21-ejecutar-o-reanudar-una-fase) tiene su propia matriz de compatibilidad.
 
 ### 1.2 ✅ Lo que hace el instalador por ti
 
@@ -78,7 +80,7 @@ Puedes instalarlas en una o en todas.
 
 ---
 
-## 2. 📚 Las siete skills
+## 2. 📚 Las siete skills clásicas
 
 | | Skill | Para qué sirve |
 |:---:|---|---|
@@ -95,7 +97,91 @@ Puedes instalarlas en una o en todas.
 
 ---
 
+## 2.1 Ejecutar o reanudar una fase
+
+Usa [autonomous-implementation-loop](portable/autonomous-implementation-loop/SKILL.md) cuando ya tengas un plan, por ejemplo para terminar una migración, corregir fallos de integración o retomar una fase interrumpida. El agente inspecciona el repositorio, contrasta lo ya implementado, ordena dependencias y elige una tarea viable. Implementa, prueba cada criterio, corrige y vuelve a probar. Continúa con trabajo independiente si encuentra un bloqueo.
+
+### Instalación de esta skill
+
+Desde la raíz de este repositorio, con Node.js 18+, npm, npx y git, puedes elegirla en el menú habitual o ejecutar estos comandos. Sustituye la ruta del proyecto por una carpeta existente.
+
+```bash
+node bin/vibe-coding-skills.cjs --skills=autonomous-implementation-loop --global --local --dry-run
+node bin/vibe-coding-skills.cjs --skills=autonomous-implementation-loop --envs=codex-cli,vscode --local --dir="/ruta/al/proyecto" --no-install --yes
+node bin/vibe-coding-skills.cjs --skills=autonomous-implementation-loop --global --yes
+```
+
+El primer comando comprueba aplicaciones y muestra el plan. El segundo instala solo para las dos integraciones seleccionadas en ese proyecto. El último abarca todos los destinos personales compatibles detectados. `--yes` acepta la operación. `--no-install` impide instalar requisitos. Si hay archivos personalizados, se omite esa copia completa salvo que indiques `--force`. Haz una copia de tus cambios antes de reemplazarlos.
+
+La [matriz de compatibilidad](docs/compatibilidad-loop.md) detalla los diez selectores, fuentes, versiones, rutas compartidas y límites de detección de Codex, Grok Build, Antigravity, Kimi Code, Kimi Work, VS Code con Copilot y DeepSeek Harness. El menú y `--all` de Node incluyen la skill. Los instaladores sin Node, los auxiliares de Antigravity y el paquete clásico de siete skills mantienen sus destinos originales. La comprobación específica se hace con `--dry-run`. `--check` conserva el diagnóstico clásico.
+
+### Kimi Work en Windows
+
+Abre **Work** en la aplicación Kimi para inicializar el catálogo del usuario. Desde el repositorio ejecuta la simulación y comprueba el destino antes de instalar.
+
+```powershell
+node bin/vibe-coding-skills.cjs --skills=autonomous-implementation-loop --envs=kimi-work --global --dry-run
+node bin/vibe-coding-skills.cjs --skills=autonomous-implementation-loop --envs=kimi-work --global --yes --no-install
+```
+
+En **Work → Plugins → Skills → Added**, abre `autonomous-implementation-loop` y pulsa **Use**. Si el listado estaba abierto, vuelve a entrar en Skills. El selector `kimi-work` usa el catálogo de Work de tu perfil de Windows. Los selectores `kimi-desktop` y `kimi-cli` siguen reservados a Kimi Code.
+
+### Pedir una fase
+
+Abre el proyecto de destino. En Codex CLI escribe `$autonomous-implementation-loop`. En Antigravity o Copilot de VS Code empieza con `/autonomous-implementation-loop`. En Kimi Code CLI usa `/skill:autonomous-implementation-loop`. En Grok Build y Kimi Code Desktop elige la skill en el menú `/`. En ChatGPT de escritorio usa el selector `@`. En DeepSeek Harness pídela por nombre. Añade una petición como esta.
+
+> Usa autonomous-implementation-loop para ejecutar la fase 3 de docs/plan.md. Continúa implementando, verificando y corrigiendo hasta cumplir todos los criterios obligatorios. Guarda el progreso en docs/implementation/fase-3.md. Tras tres correcciones sin avance, revisa la estrategia. Informa de las pruebas y resultados por criterio.
+
+Para reanudar, indica el mismo plan, fase y archivo, y pide que se revalide lo registrado. La [plantilla](portable/autonomous-implementation-loop/assets/phase-progress.md) usa por defecto `docs/implementation/phase-progress.md`. Guarda evidencia, última acción, problemas y commits por tarea. El parámetro `threshold` controla cuántas correcciones consecutivas sin mejora del mismo problema obligan a reevaluar la causa. El valor inicial es 3. Si hay una alternativa fundamentada el agente sigue trabajando.
+
+La fase solo llega a **COMPLETED** con tareas y criterios verificados, pruebas pertinentes en verde, integraciones operativas, documentación coherente, evidencia vigente y sin regresiones conocidas ni defectos bloqueantes. Un corte parcial acordado se registra como **PARTIALLY_COMPLETED**, un impedimento sin trabajo viable como **BLOCKED** y una cancelación o límite de sesión como **INTERRUPTED**. El registro permite retomar el trabajo. Programar otra sesión requiere un mecanismo externo.
+
+El evaluador opcional lee el bloque JSON de la plantilla y propone la próxima acción. Proporciona una revisión que también refleje cambios locales, sin contar el propio registro. El agente debe comprobar la evidencia directamente.
+
+```bash
+node portable/autonomous-implementation-loop/scripts/evaluate.mjs docs/implementation/fase-3.md revision-actual
+```
+
+**Si algo falla**, revisa primero el estado de detección en la matriz. Confirma versión, permisos y perfil. Si la skill no aparece, comprueba el ámbito y abre una sesión nueva. Los directorios compartidos pueden hacerla visible a varios agentes. Para retirarla borra exclusivamente la subcarpeta `autonomous-implementation-loop` de cada destino elegido. Conserva el registro si vas a reanudar.
+
+---
+
+## 2.2 Revisión documental
+
+[revision-documental](portable/revision-documental/SKILL.md) compara requisitos, arquitectura, diagramas, ADR, contratos, datos, código, pruebas y guías operativas. Primero presenta un inventario y una propuesta de ejecución. **Espera tu decisión antes de iniciar la auditoría completa.** Puedes responder «Hazlo tú, sin subagentes» o «Autorizo como máximo 2 subagentes para esta auditoría». Un sí sin cantidad requiere aclaración. El alcance y los entregables se mantienen si decides trabajar sin subagentes.
+
+Con Node.js 18+, npm, npx y Git, desde este repositorio puedes simular, instalar para todas las aplicaciones compatibles detectadas o elegir destinos concretos.
+
+```powershell
+node bin/vibe-coding-skills.cjs --skills=revision-documental --global --dry-run
+node bin/vibe-coding-skills.cjs --skills=revision-documental --global --yes --no-install
+node bin/vibe-coding-skills.cjs --skills=revision-documental --envs=codex-desktop,codex-cli --local --yes
+```
+
+| Producto | Selectores de esta skill | Catálogo personal |
+|---|---|---|
+| [Codex](https://learn.chatgpt.com/docs/build-skills) | `codex-desktop`, `codex-cli` | `~/.agents/skills` |
+| [Claude Code](https://code.claude.com/docs/en/skills), sesiones locales | `claude-desktop`, `claude-cli` | `~/.claude/skills` o `skills` bajo un `CLAUDE_CONFIG_DIR` absoluto |
+| [Google Antigravity](https://antigravity.google/docs/skills/) | `antigravity-desktop`, `antigravity-cli` | `~/.gemini/config/skills` |
+| [Grok Build, Agents Window](https://docs.grok.com/build/agents-window/skills) | `grok-build` | `~/.agents/skills` |
+| [Kimi Code](https://www.kimi.com/code/docs/en/kimi-code-desktop/settings-and-extensions.html) | `kimi-desktop`, `kimi-cli` | `~/.agents/skills` |
+| [Kimi Work en Windows](https://www.kimi.com/en/help/kimi-work/overview) | `kimi-work` | Catálogo de Work inicializado en el perfil, visible en Plugins → Skills → Added |
+| [Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/) | `qwen-desktop`, `qwen-cli` | `~/.qwen/skills` |
+| [Visual Studio Code con Copilot](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) | `vscode` | `~/.copilot/skills` |
+
+El menú de Node y `--all` incluyen esta skill. Los perfiles compartidos reciben una sola copia. Una CLI puede preparar el catálogo compartido aunque el cliente de escritorio esté ausente. La detección de cada cliente es independiente. En la distribución que conserva el nombre Cursor se comprueba también la marca interna de Grok Build. Los selectores clásicos y `--sin-node` conservan las siete skills originales. Si una copia tiene cambios, revísalos antes de repetir con `--force`.
+
+En Codex usa `$revision-documental`. En Claude Code, Antigravity o Copilot escribe `/revision-documental`. En Kimi Code usa `/skill:revision-documental`. En los demás clientes elige la skill en su catálogo o pídela por nombre. Abre una sesión local nueva si la lista estaba en caché.
+
+> Usa revision-documental para evaluar si otra persona puede instalar y operar este proyecto. Contrasta el README, los diagramas y los contratos con el código. No edites los originales. Guarda los informes en docs/revision-entrega/.
+
+Por defecto se entregan seis archivos Markdown en `docs/auditoria-documental/` con el informe, hallazgos, brechas, plan, trazabilidad y bitácora. La [evaluación](portable/revision-documental/references/evaluacion.md) distingue evidencia pendiente, defectos y bloqueos. El cálculo opcional usa Node y no emite por sí mismo un veredicto.
+
+---
+
 ## 3. 🧰 ¿Qué necesita mi computador?
+
+Los apartados siguientes describen el catálogo clásico. Para ejecutar fases usa el [apartado 2.1](#21-ejecutar-o-reanudar-una-fase).
 
 Cuatro programas: **Node.js 18+**, **npm**, **npx** y **git**. 🙌 **No tienes que instalarlos tú.**
 
@@ -157,7 +243,7 @@ $env:VIBE_SKILLS_SIN_NODE=1; irm https://raw.githubusercontent.com/bigfito/vibe-
 Descarga las skills, te pregunta dónde las quieres y las copia. **Nada más.** Y si dices que **no** a instalar Node durante la instalación normal, el propio instalador te ofrece este camino.
 
 > [!NOTE]
-> Única diferencia: su **menú** es más corto, porque no pregunta qué skills quieres. El resultado es idéntico, archivo por archivo, y las banderas `--skills=`, `--envs=`, `--dir=`, `--global`, `--local`, `--force` y `--yes` funcionan igual que en la instalación normal.
+> Para las siete skills clásicas, su **menú** es más corto, porque no pregunta qué skills quieres. El resultado es idéntico, archivo por archivo, y las banderas `--skills=`, `--envs=`, `--dir=`, `--global`, `--local`, `--force` y `--yes` funcionan igual que en la instalación normal.
 
 ---
 
@@ -422,7 +508,7 @@ npx github:bigfito/vibe-coding-skills --all --dry-run                       # si
 | `--version`, `-v` | Muestra la versión y termina |
 | `--help` | Ayuda |
 
-Todas funcionan igual por los dos caminos (con Node y con `--sin-node`), salvo `--sin-node` mismo, que solo tiene sentido en los arranques `install.sh` e `install.ps1`.
+Para las siete skills clásicas, todas funcionan igual por los dos caminos (con Node y con `--sin-node`), salvo `--sin-node` mismo, que solo tiene sentido en los arranques `install.sh` e `install.ps1`.
 
 **Variables de entorno** (útiles en PowerShell, donde `irm … | iex` no admite argumentos):
 
@@ -444,7 +530,7 @@ Todas funcionan igual por los dos caminos (con Node y con `--sin-node`), salvo `
 
 <br>
 
-- 📄 **Instalación manual:** cada skill tiene su `INSTALL.md` dentro de [`skills/`](skills), con los cuatro caminos explicados, y un archivo `.skill` que se instala directamente en Claude.ai o Cowork.
+- 📄 **Instalación manual:** cada skill clásica tiene su `INSTALL.md` dentro de [`skills/`](skills), con los cuatro caminos explicados, y un archivo `.skill` que se instala directamente en Claude.ai o Cowork.
 - 🧰 **Requisitos:** Node.js 18+, npm, npx y git. Sin dependencias externas: solo módulos nativos de Node.
 - 📦 **Gestores de paquetes que reconoce:** Homebrew (macOS); APT, DNF/YUM, pacman, apk y zypper (Linux y WSL); winget, Chocolatey y Scoop (Windows).
 - 🧩 **Antigravity:** las guías largas se instalan partidas en varios archivos numerados, porque esa herramienta limita el tamaño de cada archivo de reglas; se leen como un solo documento.
@@ -482,7 +568,9 @@ El instalador principal sigue instalando reglas y flujos. Para instalar las Skil
 **Pruebas de extremo a extremo** (usan gestores de paquetes simulados en carpetas temporales: no tocan el sistema ni tu carpeta personal):
 
 ```bash
-npm test          # o: bash tests/run-tests.sh
+npm run test:loop   # pruebas portables con Node
+bash tests/run-tests.sh   # regresiones clásicas en Linux
+npm test            # ambas suites
 ```
 
 Cubren la sintaxis de los puntos de entrada, la detección de sistema y gestor, el diálogo de consentimiento (incluido que cancelar no instale nada), la instalación y su reverificación, los dos ámbitos y la copia de skills en las cuatro herramientas. Las de PowerShell se ejecutan si hay `pwsh` instalado, y se saltan si no.

@@ -12,6 +12,8 @@
     "bin/",
     "lib/",
     "skills/",
+    "portable/",
+    "docs/compatibilidad-loop.md",
     "install.sh",
     "install.ps1",
     "README.md"
@@ -33,6 +35,7 @@
   },
   "scripts": {
     "check": "node bin/vibe-coding-skills.cjs --check",
-    "test": "bash tests/run-tests.sh"
+    "test": "node --test tests/loop.test.mjs && bash tests/run-tests.sh",
+    "test:loop": "node --test tests/loop.test.mjs"
   }
 }

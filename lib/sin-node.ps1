@@ -304,6 +304,16 @@ function global:Invoke-ModoSinNode {
     Write-Host "  Se copiaran las skills; no hace falta Node, npm ni git."
     if ($Simular) { Write-Host "  Modo simulacion: no se escribira ningun archivo." -ForegroundColor Yellow }
 
+    if ($Skills.Count) {
+        $portables = @('autonomous-implementation-loop', 'revision-documental')
+        foreach ($nombre in $portables) {
+            if ($Skills -contains $nombre) {
+                Write-Host "  Se omite $nombre. Usa el instalador con Node para verificar los destinos."
+            }
+        }
+        $Skills = @($Skills | Where-Object { $_ -notin $portables })
+        if (-not $Skills.Count) { return $true }
+    }
     $origen = Get-SnFuente
     if (-not $origen) { return $false }
 
