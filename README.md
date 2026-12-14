@@ -34,12 +34,12 @@ Una **skill** reúne instrucciones y, cuando hacen falta, plantillas o scripts q
 Si tienes **Node.js 18+, npm, npx y Git**, ejecuta este comando desde cualquier carpeta para ver qué aplicaciones compatibles detecta el instalador y dónde copiaría las tres skills portables.
 
 ```bash
-npx github:bigfito/vibe-coding-skills --skills=autonomous-implementation-loop,revision-documental,context-synchronization --global --dry-run
+npx --allow-git=root github:bigfito/vibe-coding-skills --skills=autonomous-implementation-loop,revision-documental,context-synchronization --global --dry-run
 ```
 
 Revisa los destinos y quita `--dry-run` para instalar con confirmación. En PowerShell puedes usar `npx.cmd` si la política de ejecución bloquea `npx.ps1`. Si prefieres el menú o te faltan requisitos, sigue la [instalación en cuatro pasos](#5--instalación-en-4-pasos).
 
-Si npm devuelve `EALLOWGIT`, [descarga el ZIP de v2.4.0](https://github.com/bigfito/vibe-coding-skills/archive/refs/tags/v2.4.0.zip) y descomprímelo. Desde la carpeta que contiene `package.json`, sustituye `npx github:bigfito/vibe-coding-skills` por `node bin/vibe-coding-skills.cjs` y conserva las demás opciones.
+**Con npm 12**, coloca [`--allow-git=root`](https://docs.npmjs.com/cli/install/#allow-git) antes de `github:bigfito/vibe-coding-skills`. Autoriza la descarga directa desde Git solo para ese comando. Con npm 11 o anterior, omite esa opción en los ejemplos. Los scripts de arranque de `main` y los lanzadores que los descargan eligen la opción automáticamente, sin modificar `.npmrc`.
 
 > [!NOTE]
 > Las tres portables están disponibles desde la [versión 2.4.0](https://github.com/bigfito/vibe-coding-skills/releases/tag/v2.4.0). Para usar esa versión concreta, sustituye `github:bigfito/vibe-coding-skills` por `github:bigfito/vibe-coding-skills#v2.4.0` en los comandos de `npx`.
@@ -62,7 +62,7 @@ Las siete skills de [`skills/`](skills/) se distribuyen para Claude Code, Cursor
 
 ### Cómo leer los ejemplos de las portables
 
-Los comandos que empiezan por `node bin/` se ejecutan desde la raíz de una copia local de este repositorio. Para usarlos desde otra carpeta, sustituye `node bin/vibe-coding-skills.cjs` por `npx github:bigfito/vibe-coding-skills`. Elige el comando que corresponda al ámbito deseado.
+Los comandos que empiezan por `node bin/` se ejecutan desde la raíz de una copia local de este repositorio. Para usarlos desde otra carpeta, sustituye `node bin/vibe-coding-skills.cjs` por `npx --allow-git=root github:bigfito/vibe-coding-skills` con npm 12. Elige el comando que corresponda al ámbito deseado.
 
 ```bash
 git clone https://github.com/bigfito/vibe-coding-skills.git
@@ -261,10 +261,12 @@ Puedes elegir cualquiera de estas vías.
 **Con Node y Git disponibles**, abre el menú desde la terminal.
 
 ```bash
-npx github:bigfito/vibe-coding-skills
+npx --allow-git=root github:bigfito/vibe-coding-skills
 ```
 
-**Sin requisitos preparados**, usa el script de tu sistema. Los comandos descargan y ejecutan el instalador de `main`. Puedes revisar [el script de Windows](install.ps1) o [el de macOS y Linux](install.sh) antes de usarlo.
+Con npm 11 o anterior, omite `--allow-git=root`.
+
+**Para detectar la versión automáticamente o instalar requisitos**, usa el script de tu sistema. Los comandos descargan y ejecutan el instalador de `main`. Puedes revisar [el script de Windows](install.ps1) o [el de macOS y Linux](install.sh) antes de usarlo.
 
 ```powershell
 Invoke-RestMethod https://raw.githubusercontent.com/bigfito/vibe-coding-skills/main/install.ps1 | Invoke-Expression
@@ -298,6 +300,7 @@ Abre una sesión nueva en el asistente y busca la skill por nombre. Para una com
 
 | Lo que ves | Qué hacer |
 |---|---|
+| `EALLOWGIT` | Usa el [script de tu sistema](#52-ejecuta-el-instalador) o ejecuta `npx --allow-git=root github:bigfito/vibe-coding-skills`. Si colocas la opción después del repositorio, la recibe el instalador y npm bloquea la descarga antes de iniciarlo. |
 | `--check` muestra solo cuatro herramientas | Es el diagnóstico clásico. Para ver las portables, usa `--skills=nombre --dry-run` con el instalador de Node. |
 | `NOT_INSTALLED` | Comprueba que esté instalado el cliente elegido. Si es una CLI, comprueba que su ejecutable esté en el `PATH` de esa terminal. |
 | `DETECTED_UNVERIFIED` o `INSTALLED_UNSUPPORTED_VERSION` | Revisa identidad del producto, versión, perfil y complementos. El instalador omite destinos que no puede verificar. |
@@ -311,7 +314,7 @@ Abre una sesión nueva en el asistente y busca la skill por nombre. Para una com
 
 ## 7. Mantenimiento
 
-**Consultar la versión.** Ejecuta `node bin/vibe-coding-skills.cjs --version` desde el repositorio o `npx github:bigfito/vibe-coding-skills --version` desde otra carpeta. Consulta [RELEASES.md](RELEASES.md) para las versiones publicadas.
+**Consultar la versión.** Ejecuta `node bin/vibe-coding-skills.cjs --version` desde el repositorio o `npx --allow-git=root github:bigfito/vibe-coding-skills --version` desde otra carpeta con npm 12. Consulta [RELEASES.md](RELEASES.md) para las versiones publicadas.
 
 **Actualizar.** Usa una copia actualizada de `main` o el comando de `npx`. Repite tu selección de skills, destinos y ámbito con `--dry-run`. Las clásicas conservan los archivos existentes y regeneran los índices globales de Junie y Antigravity. Las portables completan los archivos faltantes cuando el resto coincide. Si un archivo del paquete difiere, se omite esa skill en ese destino. Para aplicar el plan, quita `--dry-run`. Añade `--force` solo si quieres reemplazar los archivos del paquete y ya respaldaste tus cambios.
 
@@ -330,8 +333,8 @@ Abre una sesión nueva en el asistente y busca la skill por nombre. Para una com
 Simula las combinaciones antes de aplicarlas. El primer ejemplo selecciona las dos portables compatibles con Claude Code CLI. El segundo combina una clásica y una portable en Antigravity para el proyecto actual.
 
 ```bash
-npx github:bigfito/vibe-coding-skills --all --envs=claude-cli --global --dry-run
-npx github:bigfito/vibe-coding-skills --skills=java-developer,context-synchronization --envs=antigravity,antigravity-cli --local --dry-run
+npx --allow-git=root github:bigfito/vibe-coding-skills --all --envs=claude-cli --global --dry-run
+npx --allow-git=root github:bigfito/vibe-coding-skills --skills=java-developer,context-synchronization --envs=antigravity,antigravity-cli --local --dry-run
 ```
 
 Para automatizar la instalación, sustituye `--dry-run` por `--yes --no-install` cuando ya estén disponibles los requisitos.

@@ -35,7 +35,8 @@ var() { # var NOMBRE POR_DEFECTO  → valor de VIBE_SKILLS_NOMBRE, AGENT_SKILLS_
   printf '%s' "${!nuevo:-${!viejo:-$2}}"
 }
 
-REPO="$(var REPO github:bigfito/vibe-coding-skills)"
+REPO_OFICIAL=github:bigfito/vibe-coding-skills
+REPO="$(var REPO "$REPO_OFICIAL")"
 NODE_MINIMO=18
 
 # Versión de este arranque. Se descarga suelto (curl … | bash), así que no puede
@@ -47,7 +48,8 @@ RAW_BASE="$(var RAW https://raw.githubusercontent.com/bigfito/vibe-coding-skills
 AQUI="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || echo "")"
 
 SIN_NODE="$(var SIN_NODE 0)"
-SN_AMBITOS="$(var AMBITO "")"
+AMBITO_ENTORNO="$(var AMBITO "")"
+SN_AMBITOS="$AMBITO_ENTORNO"
 SN_ENTORNOS=""
 SN_SKILLS=""
 SN_DESTINO=""
@@ -81,6 +83,7 @@ for arg in "$@"; do
     --dry-run) SN_SIMULAR=1; ARGS_INSTALADOR+=("$arg") ;;
     --scope=*|--ambito=*)
       # Sin sed: \b no existe en el sed de macOS, y aquí basta recorrer la lista.
+      AMBITO_ENTORNO=""
       SN_AMBITOS=""
       for ambito_pedido in $(printf '%s' "${arg#*=}" | tr ',' ' '); do
         case "$ambito_pedido" in
@@ -97,10 +100,10 @@ done
 
 # El ámbito pedido por variable de entorno se convierte en bandera, para que
 # llegue también al instalador con Node y no solo al modo sin Node.
-case " ${SN_AMBITOS:-} " in
+case " $AMBITO_ENTORNO " in
   *" global "*) ARGS_INSTALADOR+=("--global") ;;
 esac
-case " ${SN_AMBITOS:-} " in
+case " $AMBITO_ENTORNO " in
   *" proyecto "*) ARGS_INSTALADOR+=("--local") ;;
 esac
 
@@ -454,15 +457,26 @@ if [ "${#FALTANTES[@]}" -gt 0 ]; then
   printf '\n  %sListo: todos los requisitos están instalados.%s\n' "$G" "$N"
 fi
 
+NPX_VERSION="$(npx --version 2>/dev/null || echo disponible)"
 printf '  Node.js: %s\n' "$(node --version 2>/dev/null | sed 's/^v//')"
-printf '  npx:     %s\n' "$(npx --version 2>/dev/null || echo disponible)"
+printf '  npx:     %s\n' "$NPX_VERSION"
 printf '  git:     %s\n' "$(git --version 2>/dev/null | awk '{print $3}' || echo disponible)"
 
 printf '\n  %sTodo listo. Iniciando el instalador…%s\n' "$G" "$N"
 
+# npm 12 bloquea Git antes de ejecutar el instalador. Autorizar solo la
+# dependencia directa en esta llamada, sin cambiar la política de otros orígenes.
+NPX_ARGS=(-y)
+if [[ "$NPX_VERSION" =~ ^([0-9]+)\. ]] && (( BASH_REMATCH[1] >= 12 )); then
+  case "$REPO" in
+    "$REPO_OFICIAL"|"$REPO_OFICIAL"#*) NPX_ARGS+=(--allow-git=root) ;;
+  esac
+fi
+NPX_ARGS+=("$REPO" ${ARGS_INSTALADOR[@]+"${ARGS_INSTALADOR[@]}"})
+
 # Con `curl … | bash`, stdin es el propio script y el menú no podría leerse.
 # Reconectamos la entrada al terminal real para que el menú funcione igual.
 if [ ! -t 0 ] && hay_terminal; then
-  exec npx -y "$REPO" ${ARGS_INSTALADOR[@]+"${ARGS_INSTALADOR[@]}"} < /dev/tty
+  exec npx "${NPX_ARGS[@]}" < /dev/tty
 fi
-exec npx -y "$REPO" ${ARGS_INSTALADOR[@]+"${ARGS_INSTALADOR[@]}"}
+exec npx "${NPX_ARGS[@]}"

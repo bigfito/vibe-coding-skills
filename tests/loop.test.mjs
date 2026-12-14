@@ -28,6 +28,40 @@ function put(path, content = "") {
   return path;
 }
 
+test("el arranque limita --allow-git=root al repositorio oficial con npx 12 o posterior", t => {
+  const dir = temp(t);
+  const win = process.platform === "win32";
+  const script = join(dirname(dirname(entry)), win ? "install.ps1" : "install.sh");
+  const repo = "github:bigfito/vibe-coding-skills";
+  const args = ["--skills=context-synchronization", "--envs=vscode", "--local", "--dry-run"];
+  // Simular npx para que la prueba nunca necesite GitHub ni una caché de npm.
+  if (win) {
+    put(join(dir, "npx.ps1"), "throw 'Usar npx.cmd'");
+    put(join(dir, "npx.cmd"), '@echo off\r\nif "%1"=="--version" (echo %TEST_NPX_VERSION%) else (echo NPX %*)\r\n');
+  } else {
+    put(join(dir, "npx"), '#!/bin/sh\nif [ "$1" = --version ]; then echo "$TEST_NPX_VERSION"; else echo "NPX $*"; fi\n');
+  }
+  for (const [version, origin, allow] of [
+    ["12.2.3", "", true], ["13.0.0", repo + "#v2.4.0", true],
+    ["11.9.0", repo, false], ["12.0.0", repo + "-fork", false], ["12.0.0", dir, false],
+  ]) {
+    const env = { ...process.env };
+    for (const key of Object.keys(env)) {
+      if (/^(VIBE_SKILLS_|AGENT_SKILLS_|PATH$)/i.test(key)) delete env[key];
+    }
+    env.PATH = dir + delimiter + process.env.PATH;
+    env.TEST_NPX_VERSION = version;
+    env.VIBE_SKILLS_REPO = origin;
+    const result = spawnSync(win ? "powershell.exe" : "bash",
+      [...(win ? ["-NoProfile", "-File"] : []), script, ...args],
+      { cwd: dir, env, encoding: "utf8", timeout: 15000 });
+    assert.equal(result.status, 0, result.error?.message || result.stderr + result.stdout);
+    const line = result.stdout.split(/\r?\n/).find(s => s.startsWith("NPX "));
+    assert.equal(line?.replaceAll('"', ""), ["NPX", "-y", ...(allow ? ["--allow-git=root"] : []),
+      origin || repo, ...args].join(" "), version + " " + origin);
+  }
+});
+
 test("context-synchronization conserva los cuatro modos y se instala sin duplicar el catálogo", async t => {
   const home = temp(t);
   const path = put(join(home, "Codex.exe"));

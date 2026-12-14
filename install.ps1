@@ -44,7 +44,8 @@ function Get-VarEntorno($nombre, $porDefecto = '') {
     return $porDefecto
 }
 
-$Repo = Get-VarEntorno 'REPO' 'github:bigfito/vibe-coding-skills'
+$RepoOficial = 'github:bigfito/vibe-coding-skills'
+$Repo = Get-VarEntorno 'REPO' $RepoOficial
 
 $AsumirSi = ((Get-VarEntorno 'ASSUME_YES') -eq '1')
 $SinInstalar = ((Get-VarEntorno 'NO_INSTALL') -eq '1')
@@ -339,10 +340,20 @@ if ($estado.Faltantes.Count -gt 0) {
     Write-Host "`n  Listo: todos los requisitos estan instalados." -ForegroundColor Green
 }
 
+# En Windows npx.ps1 puede estar bloqueado por la politica de ejecucion.
+$NpxBin = if (Hay-Comando 'npx.cmd') { 'npx.cmd' } else { 'npx' }
+$NpxVersion = & $NpxBin --version 2>$null
 Write-Host "  Node.js: $((node --version) -replace '^v','')"
-Write-Host "  npx:     $(npx --version 2>$null)"
+Write-Host "  npx:     $NpxVersion"
 Write-Host "  git:     $((git --version) -replace '^git version ','')"
 
 Write-Host "`n  Todo listo. Iniciando el instalador..." -ForegroundColor Green
-& npx -y $Repo @ArgsInstalador
+# npm 12 bloquea Git antes de ejecutar el instalador. Limitar el permiso a
+# esta llamada y al paquete directo del repositorio oficial.
+$ArgsNpx = @('-y')
+if ($NpxVersion -match '^(\d+)\.' -and [int]$Matches[1] -ge 12 -and
+    ($Repo -eq $RepoOficial -or $Repo -like "$RepoOficial#*")) {
+    $ArgsNpx += '--allow-git=root'
+}
+& $NpxBin @ArgsNpx $Repo @ArgsInstalador
 exit $LASTEXITCODE

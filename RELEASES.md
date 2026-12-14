@@ -69,14 +69,10 @@ El instalador de Node admite las portables en el perfil personal, en un proyecto
 Con Node.js 18 o posterior, npm, npx y Git, puedes simular la instalación global de las tres portables para esta versión.
 
 ```bash
-npx github:bigfito/vibe-coding-skills#v2.4.0 --skills=autonomous-implementation-loop,revision-documental,context-synchronization --global --dry-run
+npx --allow-git=root github:bigfito/vibe-coding-skills#v2.4.0 --skills=autonomous-implementation-loop,revision-documental,context-synchronization --global --dry-run
 ```
 
-Si npm devuelve `EALLOWGIT`, [descarga el ZIP de v2.4.0](https://github.com/bigfito/vibe-coding-skills/archive/refs/tags/v2.4.0.zip), descomprímelo y abre una terminal en la carpeta que contiene `package.json`. Puedes ejecutar la misma simulación sin cambiar la configuración de npm.
-
-```bash
-node bin/vibe-coding-skills.cjs --skills=autonomous-implementation-loop,revision-documental,context-synchronization --global --dry-run
-```
+Con npm 12, `--allow-git=root` permite descargar el paquete directo solo para esa ejecución. Con npm 11 o anterior, omite la opción.
 
 Revisa los destinos y quita `--dry-run` para instalar. El modo `--sin-node` sigue disponible para las siete skills clásicas. La [guía de instalación](https://github.com/bigfito/vibe-coding-skills/blob/v2.4.0/README.md#4-compatibilidad-y-rutas) incluye los selectores y las rutas por aplicación.
 
