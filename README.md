@@ -10,7 +10,7 @@
 [![Windows · macOS · Linux](https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-informational)](#5--instalación-en-4-pasos)
 [![Pruebas portables](https://github.com/bigfito/vibe-coding-skills/actions/workflows/loop.yml/badge.svg)](https://github.com/bigfito/vibe-coding-skills/actions/workflows/loop.yml)
 
-**10 skills** · 7 clásicas y 3 portables · Instalación global o por proyecto
+**11 skills** · 7 clásicas y 4 portables · Instalación global o por proyecto
 
 </div>
 
@@ -24,6 +24,7 @@ Una **skill** reúne instrucciones y, cuando hacen falta, plantillas o scripts q
 
 | Quiero… | Skill o catálogo | Qué obtengo |
 |---|---|---|
+| Coordinar varios agentes de IA y controlar la entrega de cada etapa | [`project-manager-multiagentic`](#24-coordinación-multiagente) | Plan maestro, asignaciones, QA independiente y rescate |
 | Retomar un proyecto después de cambios de otra persona o agente | [`context-synchronization`](#23-sincronización-de-contexto) | Una lectura actualizada del repositorio, sin modificarlo |
 | Ejecutar una fase de un plan y corregir fallos hasta verificarla | [`autonomous-implementation-loop`](#21-ejecutar-o-reanudar-una-fase) | Progreso reanudable y evidencia por criterio |
 | Comprobar si la documentación refleja el sistema real | [`revision-documental`](#22-revisión-documental) | Una propuesta de auditoría y, tras tu decisión, seis informes |
@@ -31,10 +32,10 @@ Una **skill** reúne instrucciones y, cuando hacen falta, plantillas o scripts q
 
 ### Probar antes de instalar
 
-Si tienes **Node.js 18+, npm, npx y Git**, ejecuta este comando desde cualquier carpeta para ver qué aplicaciones compatibles detecta el instalador y dónde copiaría las tres skills portables.
+Si tienes **Node.js 18+, npm, npx y Git**, ejecuta este comando desde cualquier carpeta para ver dónde se instalarían las cuatro skills portables.
 
 ```bash
-npx --allow-git=root github:bigfito/vibe-coding-skills --skills=autonomous-implementation-loop,revision-documental,context-synchronization --global --dry-run
+npx --allow-git=root github:bigfito/vibe-coding-skills --skills=autonomous-implementation-loop,revision-documental,context-synchronization,project-manager-multiagentic --global --dry-run
 ```
 
 Revisa los destinos y quita `--dry-run` para instalar con confirmación. En PowerShell puedes usar `npx.cmd` si la política de ejecución bloquea `npx.ps1`. Si prefieres el menú o te faltan requisitos, sigue la [instalación en cuatro pasos](#5--instalación-en-4-pasos).
@@ -42,11 +43,11 @@ Revisa los destinos y quita `--dry-run` para instalar con confirmación. En Powe
 **Con npm 12**, coloca [`--allow-git=root`](https://docs.npmjs.com/cli/install/#allow-git) antes de `github:bigfito/vibe-coding-skills`. Autoriza la descarga directa desde Git solo para ese comando. Con npm 11 o anterior, omite esa opción en los ejemplos. Los scripts de arranque de `main` y los lanzadores que los descargan eligen la opción automáticamente, sin modificar `.npmrc`.
 
 > [!NOTE]
-> Las tres portables están disponibles desde la versión 2.4.0. La [versión 2.4.1](https://github.com/bigfito/vibe-coding-skills/releases/tag/v2.4.1) corrige el arranque con npm 12. Para usar esta versión concreta, sustituye `github:bigfito/vibe-coding-skills` por `github:bigfito/vibe-coding-skills#v2.4.1` en los comandos de `npx`.
+> [ProjectMentor Multi-Agente](#24-coordinación-multiagente) está disponible desde la [versión 2.5.0](https://github.com/bigfito/vibe-coding-skills/releases/tag/v2.5.0). Para usar esa versión concreta, sustituye `github:bigfito/vibe-coding-skills` por `github:bigfito/vibe-coding-skills#v2.5.0` en los comandos de `npx`.
 
 ## 2. Catálogo de skills
 
-Las siete skills de [`skills/`](skills/) se distribuyen para Claude Code, Cursor, Junie y Antigravity. Cada una incluye su guía de instalación. Las tres de [`portable/`](portable/) usan el formato de carpeta con `SKILL.md` y se instalan con el menú de Node o por nombre.
+Las siete skills de [`skills/`](skills/) se distribuyen para Claude Code, Cursor, Junie y Antigravity. Cada una incluye su guía de instalación. Las cuatro de [`portable/`](portable/) usan el formato de carpeta con `SKILL.md` y se instalan con el menú de Node o por nombre.
 
 ### Skills clásicas
 
@@ -144,6 +145,25 @@ Ejemplo en Codex con referencia conocida.
 
 Si la referencia previa se desconoce, el agente reconstruye el presente e indica el límite de la comparación. Si no puede inspeccionar algo esencial, informa del alcance pendiente. El informe solicitado se entrega en el chat. La skill no guarda archivos de estado.
 
+### 2.4 Coordinación multiagente
+
+Usa [ProjectMentor Multi-Agente](portable/project-manager-multiagentic/SKILL.md) cuando varios agentes de IA vayan a entregar un proyecto por etapas. Para cronogramas, seguimiento de riesgos y reportes generales también está disponible la skill clásica [project-manager](skills/project-manager/SKILL.md).
+
+Desde la raíz del repositorio, simula la copia y luego instálala una sola vez para tu perfil. Basta con que el instalador verifique uno de los dos clientes de Codex. Ambos comparten `~/.agents/skills/project-manager-multiagentic/`.
+
+```bash
+node bin/vibe-coding-skills.cjs --skills=project-manager-multiagentic --global --dry-run
+node bin/vibe-coding-skills.cjs --skills=project-manager-multiagentic --global --no-install --yes
+```
+
+En otro proyecto de Codex, selecciona la skill con `$` y prueba esta petición.
+
+> $project-manager-multiagentic Planifica la migración del portal con varios agentes. Antes de G0, pregúntame por el alcance, los roles y los permisos de subagentes. Por ahora trabaja solo en el chat.
+
+En ChatGPT de escritorio escribe `@` y busca **ProjectMentor Multi-Agente**. La [guía de OpenAI](https://learn.chatgpt.com/docs/build-skills) distingue las skills personales de los plugins que se distribuyen también en web y móvil. La instalación local cubre el perfil de este equipo.
+
+La skill incluye [plan maestro y RAID/RACI](portable/project-manager-multiagentic/assets/planificacion.md), [prompts](portable/project-manager-multiagentic/assets/despacho.md), [informes](portable/project-manager-multiagentic/assets/evidencia.md) y [controles de QA y E2E](portable/project-manager-multiagentic/references/calidad.md). Cada iniciativa conserva su propio estado. Por defecto, tras dos correcciones rechazadas se activa un rescate con nueva revisión.
+
 ---
 
 ## 3. Requisitos y diagnóstico
@@ -181,7 +201,7 @@ Los scripts buscan un gestor de paquetes, muestran la orden y piden autorizació
 
 ### Modo sin Node
 
-`--sin-node` copia únicamente las **siete skills clásicas**. Si incluyes una portable en `--skills=`, el instalador indicará que la omite. Para las tres portables usa Node, que permite verificar las aplicaciones de destino.
+`--sin-node` copia únicamente las **siete skills clásicas**. Si incluyes una portable en `--skills=`, el instalador indicará que la omite. Para las portables usa Node, que permite verificar las aplicaciones de destino.
 
 ```powershell
 & ([scriptblock]::Create((Invoke-RestMethod https://raw.githubusercontent.com/bigfito/vibe-coding-skills/main/install.ps1))) --sin-node
@@ -211,12 +231,12 @@ El menú muestra los clientes compatibles con las skills seleccionadas. Después
 
 | Herramienta | Selectores de `--envs=` | Portables disponibles | Global | Por proyecto |
 |---|---|---|---|---|
-| [Codex](https://learn.chatgpt.com/docs/build-skills) | `codex-desktop`, `codex-cli` | Las tres | `~/.agents/skills` | `.agents/skills` |
-| [Google Antigravity](https://antigravity.google/docs/skills/) | `antigravity-desktop`, `antigravity-cli` | Las tres | `~/.gemini/config/skills` | `.agents/skills` |
-| [Grok Build, Agents Window](https://docs.grok.com/build/agents-window/skills) | `grok-build` | Las tres | `~/.agents/skills` | `.agents/skills` |
-| [Kimi Code](https://www.kimi.com/code/docs/en/kimi-code-desktop/settings-and-extensions.html) | `kimi-desktop`, `kimi-cli` | Las tres | `~/.agents/skills` | `.agents/skills` |
-| [Kimi Work en Windows](https://www.kimi.com/en/help/kimi-work/overview) | `kimi-work` | Las tres | `%APPDATA%/kimi-desktop/daimon-share/daimon/skills` | `.agents/skills` |
-| [VS Code con Copilot](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) | `vscode` | Las tres | `~/.copilot/skills` | `.github/skills` |
+| [Codex y ChatGPT de escritorio](https://learn.chatgpt.com/docs/build-skills) | `codex-desktop`, `codex-cli` | Las cuatro | `~/.agents/skills` | `.agents/skills` |
+| [Google Antigravity](https://antigravity.google/docs/skills/) | `antigravity-desktop`, `antigravity-cli` | Fases, revisión y sincronización | `~/.gemini/config/skills` | `.agents/skills` |
+| [Grok Build, Agents Window](https://docs.grok.com/build/agents-window/skills) | `grok-build` | Fases, revisión y sincronización | `~/.agents/skills` | `.agents/skills` |
+| [Kimi Code](https://www.kimi.com/code/docs/en/kimi-code-desktop/settings-and-extensions.html) | `kimi-desktop`, `kimi-cli` | Fases, revisión y sincronización | `~/.agents/skills` | `.agents/skills` |
+| [Kimi Work en Windows](https://www.kimi.com/en/help/kimi-work/overview) | `kimi-work` | Fases, revisión y sincronización | `%APPDATA%/kimi-desktop/daimon-share/daimon/skills` | `.agents/skills` |
+| [VS Code con Copilot](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) | `vscode` | Fases, revisión y sincronización | `~/.copilot/skills` | `.github/skills` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `claude-desktop`, `claude-cli` | Revisión y sincronización | `~/.claude/skills` | `.claude/skills` |
 | [Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/) | `qwen-desktop`, `qwen-cli` | Revisión y sincronización | `~/.qwen/skills` | `.qwen/skills` |
 | [DeepSeek Harness](https://www.deepseek.com/en/download/) | `deepseek-desktop` | Ejecución por fases | `~/.dsh/skills` | `.dsh/skills` |
@@ -282,7 +302,7 @@ curl -fsSL https://raw.githubusercontent.com/bigfito/vibe-coding-skills/main/ins
 
 Si faltan requisitos, revisa primero la orden que propone el instalador y responde si autorizas ejecutarla. Si la carpeta actual no parece un proyecto, el menú de Node puede pedirte otra ubicación.
 
-1. **Skills.** Escribe números separados por comas, un rango como `1-3` o pulsa Enter para elegir las diez. Las tres portables aparecen al final de la lista.
+1. **Skills.** Escribe números separados por comas, un rango como `1-3` o pulsa Enter para elegir las once. Las cuatro portables aparecen al final de la lista.
 2. **Herramientas.** El menú muestra los destinos correspondientes a tu selección. Enter selecciona todos los que se muestran. Para las clásicas, esto puede crear carpetas de aplicaciones que no tienes instaladas.
 3. **Ámbito.** Elige `1` para global, `2` para el proyecto o `3` para ambos. Enter acepta la opción global.
 
@@ -379,7 +399,7 @@ El instalador usa módulos nativos de Node. Los scripts de arranque reconocen Ho
 
 ### Skills clásicas en formato nativo de Antigravity
 
-Si prefieres las siete clásicas en formato de carpeta con `SKILL.md`, usa los auxiliares de una copia local del repositorio. Copian también los recursos de `references/`, `assets/` y `agents/` cuando existen. Los tres paquetes de [`portable/`](portable/) se instalan por separado con el instalador de Node.
+Si prefieres las siete clásicas en formato de carpeta con `SKILL.md`, usa los auxiliares de una copia local del repositorio. Copian también los recursos de `references/`, `assets/` y `agents/` cuando existen. Los paquetes de [`portable/`](portable/) se instalan por separado con el instalador de Node.
 
 | Sistema | Global | Por proyecto |
 |---|---|---|
@@ -413,12 +433,12 @@ npm test                  # suite portable seguida de integración
 
 ### Preparar una versión
 
-Elige un solo incremento según el cambio. Los ejemplos parten de la versión `2.4.1`.
+Elige un solo incremento según el cambio. Los ejemplos parten de la versión `2.5.0`.
 
 ```bash
-bash scripts/version.sh parche    # 2.4.1 → 2.4.2
-bash scripts/version.sh menor     # 2.4.1 → 2.5.0
-bash scripts/version.sh mayor     # 2.4.1 → 3.0.0
+bash scripts/version.sh parche    # 2.5.0 → 2.5.1
+bash scripts/version.sh menor     # 2.5.0 → 2.6.0
+bash scripts/version.sh mayor     # 2.5.0 → 3.0.0
 ```
 
 El [script de versión](scripts/version.sh) actualiza [package.json](package.json), `install.sh` e `install.ps1` y abre una sección en [RELEASES.md](RELEASES.md). Completa las notas, ejecuta las pruebas y revisa el diff. El commit, la etiqueta anotada y el push son pasos separados. Sustituye `X.Y.Z` por la versión generada.

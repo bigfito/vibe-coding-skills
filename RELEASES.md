@@ -32,6 +32,7 @@ Cada versión tiene una **etiqueta anotada** en el repositorio, sobre el commit 
 | 2.3.0 | `v2.3.0` | `6e0fe33` |
 | 2.4.0 | [`v2.4.0`](https://github.com/bigfito/vibe-coding-skills/releases/tag/v2.4.0) | [`570a7c2`](https://github.com/bigfito/vibe-coding-skills/commit/570a7c286969284b56333ac77a0a057b5ad5a1ce) |
 | 2.4.1 | [`v2.4.1`](https://github.com/bigfito/vibe-coding-skills/releases/tag/v2.4.1) | [Ver en GitHub](https://github.com/bigfito/vibe-coding-skills/commits/v2.4.1) |
+| 2.5.0 | [`v2.5.0`](https://github.com/bigfito/vibe-coding-skills/releases/tag/v2.5.0) | [Ver en GitHub](https://github.com/bigfito/vibe-coding-skills/commits/v2.5.0) |
 
 Para publicarlas en el remoto:
 
@@ -44,6 +45,38 @@ Cada entrega nueva añade la suya sobre su propio commit:
 ```bash
 git tag -a vX.Y.Z -m "Versión X.Y.Z" && git push --follow-tags
 ```
+
+---
+
+## 2.5.0 — 2026-12-20
+
+**[ProjectMentor Multi-Agente](https://github.com/bigfito/vibe-coding-skills/tree/v2.5.0/portable/project-manager-multiagentic)** incorpora la coordinación de proyectos de software ejecutados por varios agentes de IA. El catálogo llega a **11 skills**, siete clásicas y cuatro portables. La nueva skill `project-manager-multiagentic` convive con `project-manager`, que sigue disponible para gestión general de proyectos.
+
+### ✨ Novedades
+
+- **Planificación y asignación.** Antes de abrir la puerta inicial G0, ProjectMentor confirma alcance, criterios de aceptación, responsables y permisos de subagentes para implementadores y orquestador por separado. Permite relevar agentes cuando cambian las cuotas sin perder el historial.
+- **Control por etapas.** Incluye plantillas de plan maestro, desglose del trabajo, RAID y RACI, encargos y entregas. Cada etapa requiere evidencia y un dictamen de QA. Por defecto, si la entrega sigue rechazada tras dos correcciones, se activa el rescate técnico y se repite la revisión.
+- **Validación de extremo a extremo.** Para sistemas con interfaz e IA, distingue las pruebas deterministas sin modelo de las pruebas con un modelo real, sujetas a autorización y presupuesto.
+
+### Instalación y primer uso
+
+Con Node.js 18 o posterior, npm 12, npx y Git, simula la instalación en tu perfil desde cualquier carpeta.
+
+```bash
+npx --allow-git=root github:bigfito/vibe-coding-skills#v2.5.0 --skills=project-manager-multiagentic --global --dry-run
+```
+
+Revisa el destino y quita `--dry-run` para instalar. En PowerShell puedes usar `npx.cmd`. Con npm 11 o anterior, omite `--allow-git=root`.
+
+Los selectores `codex-desktop` y `codex-cli` comparten una sola copia en `~/.agents/skills/project-manager-multiagentic/`. Para limitar la instalación a un proyecto, sustituye `--global` por `--local` desde su raíz. El modo `--sin-node` sigue reservado a las siete skills clásicas.
+
+En Codex, prueba este primer encargo en otro proyecto.
+
+> $project-manager-multiagentic Planifica la migración del portal. Antes de G0, confirma conmigo los roles y los permisos de subagentes. Trabaja solo en el chat.
+
+En ChatGPT de escritorio, busca **ProjectMentor Multi-Agente** con `@`. La instalación personal en el equipo no publica un plugin en ChatGPT web o móvil.
+
+[Guía de uso](https://github.com/bigfito/vibe-coding-skills/blob/v2.5.0/README.md#24-coordinación-multiagente) · [Cambios desde v2.4.1](https://github.com/bigfito/vibe-coding-skills/compare/v2.4.1...v2.5.0)
 
 ---
 

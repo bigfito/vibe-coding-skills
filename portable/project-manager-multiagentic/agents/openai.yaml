@@ -1,0 +1,4 @@
+interface:
+  display_name: "ProjectMentor Multi-Agente"
+  short_description: "Coordina agentes, entregas y revisiones de software"
+  default_prompt: "Usa $project-manager-multiagentic para planificar mi iniciativa y confirmar el alcance, los agentes y los permisos antes de G0."

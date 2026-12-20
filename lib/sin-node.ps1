@@ -305,7 +305,7 @@ function global:Invoke-ModoSinNode {
     if ($Simular) { Write-Host "  Modo simulacion: no se escribira ningun archivo." -ForegroundColor Yellow }
 
     if ($Skills.Count) {
-        $portables = @('autonomous-implementation-loop', 'revision-documental', 'context-synchronization')
+        $portables = @('autonomous-implementation-loop', 'revision-documental', 'context-synchronization', 'project-manager-multiagentic')
         foreach ($nombre in $portables) {
             if ($Skills -contains $nombre) {
                 Write-Host "  Se omite $nombre. Usa el instalador con Node para verificar los destinos."

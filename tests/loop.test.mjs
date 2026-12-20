@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync,
   realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { adapters, detect, LOOP } from "../lib/loop-detection.mjs";
-import { AUDIT, SYNC, deploy, plan, source, sourceOf, portables } from "../lib/loop-install.mjs";
+import { AUDIT, SYNC, MULTI, deploy, plan, source, sourceOf, portables } from "../lib/loop-install.mjs";
 import { pesos, puntuar } from "../portable/revision-documental/scripts/puntuar.mjs";
 import { evaluate, parse } from "../portable/autonomous-implementation-loop/scripts/evaluate.mjs";
 
@@ -60,6 +60,45 @@ test("el arranque limita --allow-git=root al repositorio oficial con npx 12 o po
     assert.equal(line?.replaceAll('"', ""), ["NPX", "-y", ...(allow ? ["--allow-git=root"] : []),
       origin || repo, ...args].join(" "), version + " " + origin);
   }
+});
+
+test("ProjectMentor comparte un catálogo de usuario en dos proyectos y respeta el ámbito local", async t => {
+  const home = temp(t);
+  const project = temp(t);
+  const other = temp(t);
+  const bin = temp(t);
+  const path = put(join(bin, "codex.exe"));
+  const opts = {
+    skills: [MULTI], home, platform: "win32", env: { PATH: bin },
+    inventory: () => [{ name: "Codex", vendor: "OpenAI", version: "26.1215.5372.0", path }],
+    execute: () => "codex-cli 0.179.0",
+  };
+  const ids = ["codex-desktop", "codex-cli"];
+  const catalog = join(home, ".agents/skills");
+  const global = join(catalog, MULTI);
+  const local = join(project, ".agents/skills", MULTI);
+  const classic = put(join(catalog, "project-manager/SKILL.md"), "existente");
+  const all = plan(Object.keys(adapters), ["global", "proyecto"], project, opts);
+  assert.deepEqual([...all.targets], [[global, ids], [local, ids]]);
+  assert.deepEqual([...plan(ids, ["global"], other, opts).targets], [[global, ids]]);
+  assert.deepEqual([...plan(["vscode", "claude-cli"], ["global"], other, opts).targets], []);
+  assert.equal(await deploy(global, { dryRun: true }, copy), "Simulada");
+  assert.equal(existsSync(global), false);
+  assert.equal(await deploy(global, {}, copy), "Instalada y verificada");
+  assert.equal(await deploy(global, {}, assert.fail), "Ya instalada y verificada");
+  assert.equal(read(classic), "existente");
+  assert.deepEqual(readdirSync(project), []);
+  assert.deepEqual(readdirSync(other), []);
+  const md = read(join(global, "SKILL.md"));
+  assert.match(md, /^---\r?\nname: project-manager-multiagentic\r?\ndescription: [^\n]+\n---/);
+  assert.ok(read(join(global, "agents/openai.yaml")).includes("$" + MULTI));
+  const linked = [...md.matchAll(/\]\(((?:assets|references)\/[^)]+)\)/g)].map(m => m[1]);
+  assert.deepEqual(new Set([...linked, "SKILL.md", "agents/openai.yaml"]), new Set(portables[MULTI].files));
+  for (const file of portables[MULTI].files)
+    assert.equal(read(join(global, file)), read(join(sourceOf(MULTI), file)));
+  put(join(global, "assets/despacho.md"), "personalizado");
+  assert.match(await deploy(global, {}, assert.fail), /conflicto/);
+  assert.equal(read(join(global, "assets/despacho.md")), "personalizado");
 });
 
 test("context-synchronization conserva los cuatro modos y se instala sin duplicar el catálogo", async t => {
@@ -505,11 +544,11 @@ test("entrada real con CLI simulada y --dir con espacios", t => {
   assert.match(invoke(dir, args, env), /Instalada y verificada/);
   assert.ok(existsSync(join(project, ".agents/skills", LOOP, "SKILL.md")));
   assert.match(invoke(dir, args, env), /Ya instalada/);
-  const both = ["--skills=" + LOOP + "," + AUDIT, ...args.slice(1)];
-  const result = invoke(dir, both, env);
+  const result = invoke(dir, ["--skills=" + [LOOP, AUDIT, MULTI].join(","), ...args.slice(1)], env);
   assert.match(result, /Ya instalada/);
   assert.match(result, /Instalada y verificada/);
   assert.ok(existsSync(join(project, ".agents/skills", AUDIT, "scripts/puntuar.mjs")));
+  assert.ok(existsSync(join(project, ".agents/skills", MULTI, "assets/planificacion.md")));
   assert.deepEqual(readdirSync(dir), []);
 });
 

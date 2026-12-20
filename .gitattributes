@@ -6,6 +6,10 @@
 *.cjs       text eol=lf
 *.mjs       text eol=lf
 
+# El instalador verifica cada recurso de ProjectMentor byte a byte.
+portable/project-manager-multiagentic/**/*.md   text eol=lf
+portable/project-manager-multiagentic/**/*.yaml text eol=lf
+
 # Los lanzadores de Windows sí necesitan CRLF.
 *.bat       text eol=crlf
 
